@@ -38,6 +38,7 @@ function InfoCard({ rt }: { rt: Runtime }) {
         <Btn active={s.isolated === st.id} onClick={() => setState({ isolated: s.isolated === st.id ? null : st.id })}>Isolate</Btn>
         <Btn onClick={() => setState({ hidden: [...s.hidden, st.id], selected: null })}>Hide</Btn>
         <Btn onClick={() => { setState({ isolated: null, hidden: [] }); }}>Restore all</Btn>
+        {s.explode > 0 && ['bone', 'mandible', 'teeth'].includes(st.group) && <Btn className="col-span-3" onClick={() => rt.engine.resetPart(st.id)}>Put this bone back</Btn>}
         <Btn className="col-span-3" onClick={() => { rt.setTool('rotate'); setState({ isolated: st.id }); }}>Inspect on its own</Btn>
       </div>
       <p className="text-[0.62em] leading-snug text-slate-500">Geometry: {st.source}. Text reference: <a className="underline" href={REFERENCES[2].url} target="_blank" rel="noreferrer">OpenStax A&amp;P 2e</a> (summary).</p>
@@ -134,6 +135,7 @@ export function RightPanel({ rt }: { rt: Runtime }) {
   const [open, setOpen] = useState(true);
   const t = s.tool;
   const content = t !== 'explore' || s.selected || s.quiz.active || s.tour !== null;
+  if (s.workstation && s.mode === 'mri') return null;
   if (!content && s.mode !== 'atlas') return null;
   return (
     <aside data-ui className={`nl-panel nl-right pointer-events-auto ${open ? '' : 'nl-collapsed'}`}>

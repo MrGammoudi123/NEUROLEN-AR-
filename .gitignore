@@ -5,3 +5,6 @@ dist/
 !.env.example
 *.log
 .DS_Store
+
+/public/tracking/*.task
+/public/wasm/vision_wasm_module_internal.wasm

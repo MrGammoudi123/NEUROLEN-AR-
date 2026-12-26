@@ -1,7 +1,7 @@
 /** Temporal hand identity: match detections to tracks by wrist proximity, not by classifier label. */
 export interface Point { x: number; y: number; z: number }
-export interface HandDetection { landmarks: Point[]; handedness: 'Left' | 'Right'; score: number }
-export interface HandTrack extends HandDetection { id: string; lastSeen: number; lost: boolean }
+export interface HandDetection { landmarks: Point[]; world?: Point[]; handedness: 'Left' | 'Right'; score: number }
+export interface HandTrack extends HandDetection { id: string; lastSeen: number; lost: boolean; vx?: number; vy?: number }
 
 export class HandTracker {
   private tracks: HandTrack[] = [];
@@ -12,7 +12,10 @@ export class HandTracker {
     const pairs: [number, HandTrack, number][] = [];
     detections.forEach((d, i) => this.tracks.forEach((t) => {
       const palm = dist(d.landmarks[0], d.landmarks[9]);
-      const gap = dist(d.landmarks[0], t.landmarks[0]);
+      // match against where the wrist is expected to be: keeps identities when hands cross quickly
+      const dt = Math.min(200, now - t.lastSeen);
+      const expected = { x: t.landmarks[0].x + (t.vx ?? 0) * dt, y: t.landmarks[0].y + (t.vy ?? 0) * dt, z: 0 };
+      const gap = Math.min(dist(d.landmarks[0], expected), dist(d.landmarks[0], t.landmarks[0]) * 1.25);
       if (gap < Math.max(palm * 2.5, 0.12)) pairs.push([gap, t, i]);
     }));
     pairs.sort((a, b) => a[0] - b[0]);
@@ -21,7 +24,9 @@ export class HandTracker {
       if (usedD.has(i) || usedT.has(t)) continue;
       usedD.add(i); usedT.add(t);
       // Handedness stays fixed for the lifetime of a track (avoids flicker when hands cross).
-      Object.assign(t, detections[i], { handedness: t.handedness, lastSeen: now, lost: false });
+      const dt = Math.max(1, now - t.lastSeen);
+      const vx = (detections[i].landmarks[0].x - t.landmarks[0].x) / dt, vy = (detections[i].landmarks[0].y - t.landmarks[0].y) / dt;
+      Object.assign(t, detections[i], { handedness: t.handedness, lastSeen: now, lost: false, vx, vy });
     }
     detections.forEach((d, i) => {
       if (!usedD.has(i) && this.tracks.length < 4) this.tracks.push({ ...d, id: `hand${this.next++}`, lastSeen: now, lost: false });

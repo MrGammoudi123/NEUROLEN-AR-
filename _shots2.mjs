@@ -1,0 +1,30 @@
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+const server = spawn('npx', ['vite', 'preview', '--port', '4401', '--strictPort'], { stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 2500));
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport: { width: 960, height: 540 } });
+p.on('pageerror', (e) => console.log('pageerror', e.message));
+p.on('console', (m) => m.type() === 'error' && !m.text().includes('XNNPACK') && console.log('console', m.text().slice(0, 300)));
+const img = (n) => 'data:image/jpeg;base64,' + readFileSync(`tests/fixtures/${n}.jpg`).toString('base64');
+await p.addInitScript(([face, pinch]) => {
+  const im = { face: new Image(), pinch: new Image() }; im.face.src = face; im.pinch.src = pinch; window.__cam = { src: 'face' };
+  navigator.mediaDevices.getUserMedia = async () => { const c = document.createElement('canvas'); c.width = 960; c.height = 540; const g = c.getContext('2d'); let cut; setInterval(() => { g.drawImage(im.face, 0, 0, 960, 540); if (window.__cam.src === 'face') return;
+    if (!cut) { cut = document.createElement('canvas'); cut.width = 240; cut.height = 340; const h = cut.getContext('2d'), P = im.pinch, kx = P.width / 960, ky = P.height / 540; h.drawImage(P, 80 * kx, 120 * ky, 240 * kx, 340 * ky, 0, 0, 240, 340);
+      const d = h.getImageData(0, 0, 240, 340); for (let i = 0; i < d.data.length; i += 4) { const [r, gg, bb] = d.data.slice(i, i + 3); if (r - bb < 18) d.data[i + 3] = 0; } h.putImageData(d, 0, 0); }
+    g.drawImage(cut, 430, 215, 340, 482); }, 100); return c.captureStream(10); };
+}, [img('synthetic_face'), img('synthetic_pinch')]);
+await p.goto('http://localhost:4401/');
+await p.waitForFunction(() => window.__neurolens?.rt.engine.labelVolume && !window.__neurolens.getState().loading, null, { timeout: 60000 });
+await p.getByRole('button', { name: 'Start AR Lab' }).click();
+await p.waitForFunction(() => window.__neurolens.getState().faceTracked, null, { timeout: 90000 });
+await p.evaluate(() => { window.__neurolens.setState({ calibrating: false }); window.__cam.src = 'pinch'; });
+await p.waitForFunction(() => window.__neurolens.getState().handCount >= 1, null, { timeout: 60000 });
+await p.waitForTimeout(12000);
+await p.screenshot({ path: '/tmp/occ_on.png' });
+console.log(JSON.stringify(await p.evaluate(() => { const { rt, getState } = window.__neurolens; const s = getState(); return { attach: s.attach, shape: rt.engine.shape, path: rt.diag.path, faceMs: rt.diag.faceMs, handMs: rt.diag.handMs, rate: rt.diag.rate, occluder: rt.engine.occluder.bones.count, headZ: -rt.controller.object.position.z, handZ: [...rt.engine.occluder.depth.values()], feedback: s.feedback }; })));
+await p.evaluate(() => { const { setState, getState } = window.__neurolens; setState({ settings: { ...getState().settings, occlusion: false } }); });
+await p.waitForTimeout(5000);
+await p.screenshot({ path: '/tmp/occ_off.png' });
+await b.close(); server.kill();

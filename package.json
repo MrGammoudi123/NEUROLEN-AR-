@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "predev": "node scripts/optimization/prepare_tracking.mjs",
+    "prebuild": "node scripts/optimization/prepare_tracking.mjs",
+    "postbuild": "node scripts/optimization/offline_manifest.mjs && node -e \"require('node:fs').copyFileSync('public/offline-manifest.json','dist/offline-manifest.json')\""
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.5.0",
@@ -31,7 +34,7 @@
     "playwright": "^1.66.1",
     "tailwindcss": "4.1.17",
     "typescript": "5.9.3",
-    "vite": "7.3.7",
+    "vite": "^7.3.8",
     "vite-plugin-singlefile": "2.3.0",
     "vitest": "^4.1.12"
   }

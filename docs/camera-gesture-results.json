@@ -42,6 +42,6 @@
   ],
   "sceneReset": true
  },
- "diagnostics": "render       2 fps\nface infer   459.9 ms\nhand infer   71.4 ms\ninfer rate   2.2 /s\nresult age   533 ms\ndropped      0\npipeline     main thread · CPU\nresolution   768×432\ndraw calls   42\ntriangles    83,990\nlabels vol   172×254×248 @ 1 mm\nmemory       26 MB JS heap",
+ "diagnostics": "render       25 fps\nface infer   198.6 ms\nhand infer   135.5 ms\ninfer rate   1.9 /s\nresult age   341 ms\ndropped      178\npipeline     worker · CPU\nresolution   512×288\ndraw calls   44\ntriangles    86,378\nlabels vol   172×254×248 @ 1 mm\nmemory       45 MB JS heap",
  "errors": []
 }

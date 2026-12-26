@@ -5,6 +5,9 @@ import { Btn } from './ui/common';
 import { Calibration, Diagnostics, DISCLAIMER, extractBrain, Modal, RadialMenu } from './ui/Overlays';
 import { MODES, RightPanel, ToolRail } from './ui/Panels';
 import { asset } from './utilities/asset';
+import { isEmbedded } from './camera/camera';
+import { Feedback } from './ui/Feedback';
+import { Workstation } from './ui/Workstation';
 
 function StartScreen({ rt }: { rt: Runtime }) {
   const s = useApp();
@@ -24,7 +27,7 @@ function StartScreen({ rt }: { rt: Runtime }) {
           </div>
         </div>
         <p className="mt-4 text-[11px] leading-relaxed text-slate-400">The camera is requested only when you press Start. Video is processed locally and never uploaded. {DISCLAIMER}</p>
-        {window.self !== window.top && <p className="mt-2 text-[11px] text-amber-300">Embedded preview: if the camera is blocked, <a className="underline" href={location.href} target="_blank" rel="noreferrer">open the standalone page</a>.</p>}
+        {isEmbedded() && <p className="mt-2 text-[11px] text-amber-300">Embedded preview: if the camera is blocked, <a className="underline" href={location.href} target="_blank" rel="noreferrer">open the standalone page</a>.</p>}
         {s.loading && <p className="mt-2 text-xs text-cyan-300">{s.loading.label} ({s.loading.done}/{s.loading.total})</p>}
       </div>
     </div>
@@ -47,6 +50,8 @@ function Lab({ rt }: { rt: Runtime }) {
   const s = useApp();
   const state = interactionState(s);
   const live = s.camera === 'live';
+  // status messages replace the hint for a few seconds
+  useEffect(() => { if (!s.message) return; const t = setTimeout(() => setState({ message: '' }), 6000); return () => clearTimeout(t); }, [s.message]);
   const touch = matchMedia('(pointer: coarse)').matches;
   const hint = live ? HINTS[state] : touch ? 'Drag to turn · two fingers to move and resize · tap to select' : 'Drag to turn · Shift-drag to move · wheel to zoom · click to select';
   if (s.presentation) return <Btn data-ui className="pointer-events-auto absolute right-3 top-3 z-20 opacity-60" onClick={() => setState({ presentation: false })}>Exit presentation</Btn>;
@@ -75,13 +80,13 @@ function Lab({ rt }: { rt: Runtime }) {
         </p>
       )}
 
-      <ToolRail rt={rt} />
+      {!(s.workstation && s.mode === 'mri') && <ToolRail rt={rt} />}
       <RightPanel rt={rt} />
 
       <footer data-ui className="nl-bottom pointer-events-auto">
         <div className="min-w-0 flex-1">
           <p className="text-[10px] tracking-[0.16em] text-emerald-300" data-testid="state">{state.replace(/_/g, ' ')}{s.frozen ? ' · FROZEN' : ''}</p>
-          <p className="truncate text-[11px] text-slate-300" aria-live="polite">{hint ?? s.message}</p>
+          <p className="truncate text-[11px] text-slate-300" aria-live="polite">{s.message || hint}</p>
         </div>
         <div className="nl-scroll flex gap-1 overflow-x-auto">
           {live && s.attach === 'attached' && <Btn onClick={() => rt.controller.detach()}>Detach</Btn>}
@@ -93,7 +98,9 @@ function Lab({ rt }: { rt: Runtime }) {
           <Btn onClick={() => rt.restore()}>Restore</Btn>
           <Btn onClick={() => setState({ radial: true })}>Menu</Btn>
           <Btn onClick={() => setState({ presentation: true })}>Present</Btn>
-          {live ? <><Btn onClick={() => setState({ calibrating: true, calibStep: 0 })}>Recalibrate</Btn><Btn onClick={() => rt.stopCamera()}>Camera off</Btn></>
+          {s.mode === 'mri' && <Btn active={s.workstation} onClick={() => setState({ workstation: !s.workstation })}>MRI workstation</Btn>}
+          {s.mode !== 'mri' && !live && <Btn active={s.brainRef} onClick={() => { rt.controller.recenter(); setState({ brainRef: !s.brainRef, selected: null, isolated: null, explode: 0, brainOut: false }); }}>Compare brains</Btn>}
+          {live ? <><Btn onClick={() => void rt.switchCamera()}>Switch camera</Btn><Btn onClick={() => setState({ calibrating: true, calibStep: 0 })}>Recalibrate</Btn><Btn onClick={() => rt.stopCamera()}>Camera off</Btn></>
             : <Btn disabled={s.camera === 'requesting' || s.camera === 'loading'} onClick={() => void rt.startCamera()}>Camera on</Btn>}
         </div>
       </footer>
@@ -135,12 +142,17 @@ export default function App() {
   const mirrored = s.settings.mirror && s.camera === 'live';
   return (
     <main ref={stage} style={{ fontSize: `${14 * s.settings.textScale}px` }}
-      className={`nl-stage ${s.settings.highContrast ? 'nl-contrast' : ''} ${s.settings.leftHanded ? 'nl-left' : ''} ${s.settings.reducedMotion ? 'nl-still' : ''}`}>
+      className={`nl-stage ${s.settings.highContrast ? 'nl-contrast' : ''} ${s.settings.leftHanded ? 'nl-left' : ''} ${s.settings.reducedMotion ? 'nl-still' : ''} ${s.camera === 'live' ? 'nl-live' : ''}`}>
       <video ref={video} playsInline muted className="absolute inset-0 h-full w-full object-cover" style={{ transform: mirrored ? 'scaleX(-1)' : undefined, visibility: s.camera === 'live' || s.camera === 'loading' ? 'visible' : 'hidden' }} />
       <canvas ref={canvas} data-testid="scene" aria-label="3D anatomy view" className="absolute inset-0 h-full w-full touch-none" style={{ transform: mirrored ? 'scaleX(-1)' : undefined }} />
       <canvas ref={overlay} className="pointer-events-none absolute inset-0 h-full w-full" />
       <div className="pointer-events-none absolute inset-0">
         {rt && (s.screen === 'start' ? <StartScreen rt={rt} /> : <Lab rt={rt} />)}
+        {rt && s.screen === 'lab' && <Workstation rt={rt} />}
+        <Feedback />
+        {s.brainRef && s.mode !== 'mri' && s.screen === 'lab' && (
+          <p role="note" className="nl-panel absolute bottom-16 left-1/2 w-[min(94vw,560px)] -translate-x-1/2 px-3 py-1.5 text-center text-xs">Two different references, not registered to each other. One side: single-specimen BodyParts3D lobes. Other side: MNI ICBM152 population-average surface (complete, not parcellated).</p>
+        )}
         {rt && <RadialMenu rt={rt} />}
         <Calibration />
         <Modal />
@@ -148,7 +160,7 @@ export default function App() {
         {s.screen === 'lab' && (s.loading || s.camera === 'loading' || s.camera === 'requesting') && (
           <div className="nl-panel absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-5 py-3 text-center text-sm" role="status">
             {s.camera === 'requesting' && <p>Waiting for camera permission…</p>}
-            {s.camera === 'loading' && <p>Initialising face and hand models…</p>}
+            {s.camera === 'loading' && <><p>{s.cameraNote || 'Initialising face and hand models…'}</p><Btn className="pointer-events-auto mt-2" data-ui onClick={() => rt?.stopCamera()}>Cancel</Btn></>}
             {s.loading && <p className="text-cyan-300">{s.loading.label} · {s.loading.done}/{s.loading.total} files</p>}
           </div>
         )}

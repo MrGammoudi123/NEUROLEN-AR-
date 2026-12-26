@@ -52,6 +52,7 @@ export class HandGesture {
   pinching = false;
   pose: Pose = 'other';
   private pinchSince: number | null = null;
+  private releaseSince: number | null = null;
   private candidate: Pose = 'other';
   private candidateSince = 0;
 
@@ -65,15 +66,17 @@ export class HandGesture {
         if (now - this.pinchSince >= t.pinchHoldMs) { this.pinching = true; started = true; }
       } else this.pinchSince = null;
     } else if (f.pinchRatio > t.pinchExit) {
-      this.pinching = false; this.pinchSince = null; ended = true;
-    }
+      // a clearly open hand releases at once; a marginal reading must persist, so one noisy frame cannot drop the skull
+      this.releaseSince ??= now;
+      if (f.pinchRatio > t.pinchExit * 1.6 || now - this.releaseSince >= 90) { this.pinching = false; this.pinchSince = null; this.releaseSince = null; ended = true; }
+    } else this.releaseSince = null;
     const raw: Pose = this.pinching ? 'pinch' : classifyPose(f);
     if (raw !== this.candidate) { this.candidate = raw; this.candidateSince = now; }
     if (raw === 'pinch' || now - this.candidateSince >= t.poseHoldMs) this.pose = raw;
     return { started, ended };
   }
   /** Tracking lost: release without emitting a click. */
-  cancel() { this.pinching = false; this.pinchSince = null; this.pose = 'other'; this.candidate = 'other'; }
+  cancel() { this.releaseSince = null; this.pinching = false; this.pinchSince = null; this.pose = 'other'; this.candidate = 'other'; }
 }
 
 /** Hold-to-activate with a progress value. Fires once, then needs release plus a cooldown. */

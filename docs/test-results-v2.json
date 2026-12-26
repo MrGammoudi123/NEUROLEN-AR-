@@ -1,0 +1,91 @@
+{
+ "environment": "headless Chromium, SwiftShader, 2 CPU cores, synthetic camera",
+ "results": [
+  {
+   "name": "lifecycle: start, track in a worker, stop releases tracks, restart",
+   "ok": true,
+   "ms": 26168
+  },
+  {
+   "name": "disconnection: one automatic recovery",
+   "ok": true,
+   "ms": 25222
+  },
+  {
+   "name": "cancel while loading leaves no camera running",
+   "ok": true,
+   "ms": 12977
+  },
+  {
+   "name": "bundled model answered with HTML (HTTP 200) -> verified public fallback",
+   "ok": true,
+   "ms": 11846
+  },
+  {
+   "name": "tracking files unreachable -> clear error, camera released",
+   "ok": true,
+   "ms": 5920
+  },
+  {
+   "name": "iframe without camera permission -> standalone link",
+   "ok": true,
+   "ms": 4364
+  },
+  {
+   "name": "graphics context loss and restore",
+   "ok": true,
+   "ms": 9927
+  },
+  {
+   "name": "static view stops rendering (battery)",
+   "ok": true,
+   "ms": 16241
+  },
+  {
+   "name": "MRI workstation: click moves the linked planes; T2; close",
+   "ok": true,
+   "ms": 8258
+  },
+  {
+   "name": "exploded view: one bone returns while others stay apart",
+   "ok": true,
+   "ms": 11292
+  },
+  {
+   "name": "offline: download, disconnect, reload, camera and tracking still start",
+   "ok": true,
+   "ms": 18732
+  },
+  {
+   "name": "sustained session: 3 minutes live with mode changes",
+   "ok": true,
+   "ms": 193678
+  }
+ ],
+ "measures": {
+  "path": "worker · CPU",
+  "startMs": 8278,
+  "idleRendersIn3s": 0,
+  "sessionHeapMB": [
+   45,
+   45,
+   45,
+   45,
+   45,
+   45,
+   45,
+   45,
+   45,
+   45,
+   45,
+   45,
+   45,
+   45,
+   45,
+   45,
+   45,
+   45
+  ],
+  "sessionRatePerSec": 5
+ }
+}

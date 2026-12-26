@@ -8,7 +8,7 @@
       "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
       "license": "CC BY 4.0", "licenseUrl": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
       "redistribution": "Permitted with attribution, including adaptations",
-      "modifications": "Converted LPS to model frame; grouped elements; skin cropped to head; decimated to two detail levels; baked vertex ambient occlusion; meshopt compression; voxelised to a 1 mm label volume. Note: OBJ file headers and older mirrors cite CC BY-SA 2.1 JP; the current database licence page (2025-02-27) states CC BY 4.0."
+      "modifications": "Converted LPS to model frame; grouped elements; skin cropped to head; decimated to two detail levels; baked vertex ambient occlusion; meshopt compression; voxelised to a 1 mm label volume. V2 adds the previously omitted orbital gyri (FMA256194), optic chiasm halves and mammillary bodies. Note: OBJ file headers and older mirrors cite CC BY-SA 2.1 JP; the current database licence page (2025-02-27) states CC BY 4.0."
     },
     {
       "name": "MNI ICBM152 nonlinear symmetric template", "version": "2009c",

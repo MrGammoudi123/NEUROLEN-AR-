@@ -37,7 +37,7 @@ export function Modal() {
   if (!s.modal) return null;
   const st = s.settings;
   const set = (p: Partial<Settings>) => setState({ settings: { ...st, ...p } });
-  const toggle = (k: 'mirror' | 'skeleton' | 'confidence' | 'leftHanded' | 'reducedMotion' | 'highContrast' | 'muted' | 'diagnostics' | 'frontCamera', name: string) =>
+  const toggle = (k: 'mirror' | 'skeleton' | 'confidence' | 'leftHanded' | 'reducedMotion' | 'highContrast' | 'muted' | 'diagnostics' | 'frontCamera' | 'occlusion' | 'faceFit', name: string) =>
     <Btn active={st[k]} onClick={() => set({ [k]: !st[k] })}>{name}: {st[k] ? 'on' : 'off'}</Btn>;
   return (
     <div data-ui className="pointer-events-auto absolute inset-0 z-40 grid place-items-center bg-[#030911]/75 p-3" onClick={(e) => e.target === e.currentTarget && setState({ modal: null })}>
@@ -62,7 +62,7 @@ export function Modal() {
             </div>
             <div className="grid grid-cols-2 gap-1 sm:grid-cols-3">
               {toggle('mirror', 'Mirror view')}{toggle('skeleton', 'Hand skeleton')}{toggle('confidence', 'Hand scores')}{toggle('leftHanded', 'Left-handed')}
-              {toggle('reducedMotion', 'Reduced motion')}{toggle('highContrast', 'High contrast')}{toggle('muted', 'Mute')}{toggle('diagnostics', 'Diagnostics')}{toggle('frontCamera', 'Front camera')}
+              {toggle('reducedMotion', 'Reduced motion')}{toggle('highContrast', 'High contrast')}{toggle('muted', 'Mute')}{toggle('diagnostics', 'Diagnostics')}{toggle('frontCamera', 'Front camera')}{toggle('occlusion', 'Hand occlusion')}{toggle('faceFit', 'Adapt to face shape')}
             </div>
             <Slider label="Text size" value={st.textScale} min={0.9} max={1.35} step={0.05} format={pct} onChange={(v) => set({ textScale: v })} />
             <Slider label="Pinch sensitivity" value={st.sensitivity} min={0.7} max={1.4} step={0.05} format={pct} onChange={(v) => set({ sensitivity: v })} />
@@ -72,13 +72,15 @@ export function Modal() {
             <Slider label="Skull size" value={st.fitScale} min={0.8} max={1.25} step={0.01} format={pct} onChange={(v) => set({ fitScale: v })} />
             <Slider label="Height (cm, face model)" value={st.fitHeight} min={-4} max={4} step={0.1} format={(v) => v.toFixed(1)} onChange={(v) => set({ fitHeight: v })} />
             <Slider label="Depth (cm, face model)" value={st.fitDepth} min={-4} max={4} step={0.1} format={(v) => v.toFixed(1)} onChange={(v) => set({ fitDepth: v })} />
+            <Slider label="Hand depth correction (+ = farther)" value={st.occlusionOffset} min={-10} max={10} step={0.5} format={(v) => `${v} cm`} onChange={(v) => set({ occlusionOffset: v })} />
+            <p className="text-xs text-slate-400">Hand depth is estimated from one camera. Adjust if fingers hide the skull too much or too little.</p>
             <Offline />
           </>
         )}
         {s.modal === 'about' && (
           <div className="space-y-3 text-xs leading-relaxed text-slate-200">
             <p>{DISCLAIMER}</p>
-            <p>Camera frames are processed on this device only. Nothing is uploaded, recorded or used to identify anyone; turning the camera off stops the media tracks.</p>
+            <p>Camera frames are processed on this device only. Nothing is uploaded, recorded or used to identify anyone; turning the camera off stops the media tracks. The tracking engine and models ship with the app; only if a bundled copy is missing or damaged is the same file fetched from jsDelivr or Google storage and checked by SHA-256 (a download only: no video or usage data is sent).</p>
             {assets.assets.map((a) => (
               <div key={a.name} className="border-t border-cyan-400/15 pt-2">
                 <p className="font-semibold text-white">{a.name} <span className="font-normal text-slate-400">· {a.version}</span></p>

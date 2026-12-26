@@ -2,13 +2,13 @@
 import * as THREE from 'three';
 import { BY_ID, FACE_FIT, layerOf } from '../anatomy';
 import { play, unlockAudio } from '../audio/sfx';
-import { cameraErrorMessage, openCamera, stopStream } from '../camera/camera';
+import { cameraErrorMessage, openCamera, startVideo, stopStream } from '../camera/camera';
 import { checkAnswer, PRESETS, QUESTIONS, shuffledOrder, TOUR } from '../education/content';
 import { Dwell, features, HandGesture, thresholds, type HandFeatures } from '../gestures/gestures';
 import { Controller, type Pointer } from '../interaction/controller';
 import { mirrorX } from '../registration/transforms';
-import { Engine, loadMriVolumes } from '../rendering/engine';
-import { PoseSmoother, type Pose } from '../tracking/filters';
+import { Engine, loadMriVolumes, mri } from '../rendering/engine';
+import { FaceShape, PoseSmoother, type Pose } from '../tracking/filters';
 import { HandTracker, type HandTrack } from '../tracking/handTracks';
 import type { VisionResult } from '../tracking/visionCore';
 import { VisionClient } from '../tracking/visionClient';
@@ -21,7 +21,7 @@ export const CALIBRATION = [
   'Turn your head slightly left', 'Now turn slightly right', 'Raise one hand', 'Raise your second hand', 'Pinch thumb and index finger once',
 ];
 
-interface HandState { gesture: HandGesture; dwell: Dwell; owner: 'ui' | 'scene' | null; slider: HTMLInputElement | null; feat: HandFeatures; pts: { x: number; y: number }[]; cursor: { x: number; y: number }; score: number; hovered: Element | null }
+interface HandState { gesture: HandGesture; dwell: Dwell; owner: 'ui' | 'scene' | null; slider: HTMLInputElement | null; feat: HandFeatures; pts: { x: number; y: number }[]; cursor: { x: number; y: number }; score: number; hovered: Element | null; world?: { x: number; y: number; z: number }[] }
 interface DomPointer { p: Pointer; release: boolean; seen: boolean }
 
 export class Runtime {
@@ -48,13 +48,24 @@ export class Runtime {
   private fpsAt = 0;
   private sizeKey = '';
   private results = 0;
+  private session = 0;
+  private deviceId: string | undefined;
+  private restarts = 0;
+  private frameAt = 0;
+  private shape = new FaceShape();
+  private feedbackTimer = 0;
+  private dirtyUntil = 0;
+  private renderedAt = 0;
+  private drawn: unknown[] = [];
   private lod: 'high' | 'lite' | null = null;
   private quizReveal = '';
   private dead = false;
   private tick = 0;
   private interval = 40;
   private wasStart = true;
-  diag = { fps: 0, faceMs: 0, handMs: 0, rate: 0, age: 0, res: '', calls: 0, triangles: 0, volume: '—', dropped: 0, heap: '', path: '' };
+  private wasWork = false;
+  private listeners = new AbortController();
+  diag = { renders: 0, startMs: 0, fps: 0, faceMs: 0, handMs: 0, rate: 0, age: 0, res: '', calls: 0, triangles: 0, volume: '—', dropped: 0, heap: '', path: '' };
 
   constructor(private canvas: HTMLCanvasElement, private overlay: HTMLCanvasElement, private video: HTMLVideoElement, private stage: HTMLElement) {
     this.engine = new Engine(canvas);
@@ -64,8 +75,9 @@ export class Runtime {
       set: (p) => setState(p),
       select: (id) => this.select(id),
       sound: (n) => this.sound(n),
+      feedback: (kind, text) => this.feedback(kind, text),
     });
-    this.pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    this.pixelRatio = this.engine.lowPower ? 0.5 : Math.min(window.devicePixelRatio || 1, 1.5);
     this.bindDom();
     this.resize();
     this.fpsAt = performance.now();
@@ -81,7 +93,7 @@ export class Runtime {
   async loadAnatomy() {
     const q = getState().settings.quality;
     const small = Math.min(window.innerWidth, window.innerHeight) < 700;
-    const lod = q === 'performance' || (q === 'auto' && small) ? 'lite' : 'high';
+    const lod = q === 'performance' || (q === 'auto' && (small || this.engine.lowPower)) ? 'lite' : 'high';
     if (lod === this.lod) return;
     this.lod = lod;
     setState({ loadError: '' });
@@ -99,48 +111,113 @@ export class Runtime {
   // ------------------------------------------------------------ camera
   async startCamera() {
     unlockAudio();
-    setState({ screen: 'lab', camera: 'requesting', cameraError: '' });
+    const session = ++this.session;
+    const t0 = performance.now();
+    this.releaseCamera();
+    setState({ screen: 'lab', camera: 'requesting', cameraError: '', cameraNote: 'Waiting for camera permission' });
     void this.loadAnatomy();
     try {
-      this.stream = await openCamera(getState().settings.frontCamera);
-      if (this.dead) return stopStream(this.stream);
-      this.stream.getVideoTracks()[0].addEventListener('ended', () => this.cameraFailed(new Error('The camera was disconnected.')));
-      this.video.srcObject = this.stream;
-      await this.video.play();
-      setState({ camera: 'loading' });
-      const vision = new VisionClient();
-      vision.onResult = (r) => this.onVision(r);
-      vision.onFailure = (m) => this.cameraFailed(new Error(`Tracking stopped: ${m}`));
-      await vision.init();
-      if (this.dead || !this.stream) return vision.close();
-      this.vision = vision;
+      // tracking files start downloading while the permission prompt is open
+      const vision = (this.vision = new VisionClient());
+      let note = '';
+      vision.onResult = (r) => { if (session === this.session && getState().camera === 'live') this.onVision(r); };
+      vision.onFailure = (m) => { if (session === this.session) this.recover(`Tracking stopped: ${m}`); };
+      vision.onProgress = (l) => { note = l; if (session === this.session && getState().camera === 'loading') setState({ cameraNote: l }); };
+      const ready = vision.init();
+      ready.catch(() => {});
+      await this.openStream(session);
+      if (session !== this.session) return;
+      setState({ camera: 'loading', cameraNote: note || 'Preparing tracking' });
+      await ready;
+      if (session !== this.session) return;
       this.diag.path = vision.path;
+      this.diag.startMs = performance.now() - t0;
       this.smoother.reset();
-      setState({ camera: 'live', calibrating: true, calibStep: 0, attach: 'attached', mode: getState().mode === 'mri' ? 'realistic' : getState().mode, opacity: { ...FULL_OPACITY, ...PRESETS['Complete skull'].opacity, cortex: 1, cerebellum: 1, brainstem: 1 } });
+      this.shape.reset();
+      this.lastResultAt = 0;
+      setState({ camera: 'live', cameraNote: '', calibrating: true, calibStep: 0, attach: 'attached', brainRef: false, workstation: false, mode: getState().mode === 'mri' ? 'realistic' : getState().mode, opacity: { ...FULL_OPACITY, ...PRESETS['Complete skull'].opacity, cortex: 1, cerebellum: 1, brainstem: 1 } });
       this.sizeKey = '';
     } catch (e) {
-      this.cameraFailed(e);
+      if (session === this.session) this.cameraFailed(e);
     }
+  }
+
+  private async openStream(session: number) {
+    const stream = await openCamera(getState().settings.frontCamera, this.deviceId);
+    if (this.dead || session !== this.session) return stopStream(stream);
+    this.stream = stream;
+    stream.getVideoTracks()[0].addEventListener('ended', () => { if (this.stream === stream) this.recover('The camera was disconnected.'); });
+    await startVideo(this.video, stream);
+    this.frameAt = performance.now();
+    this.lastVideoTime = -1;
+    this.sizeKey = '';
+  }
+
+  /** One automatic restart after a disconnect, frozen picture or tracker crash; then report it. */
+  private recover(reason: string) {
+    if (getState().camera !== 'live' || this.restarts >= 1) return this.cameraFailed(new Error(reason));
+    this.restarts++;
+    setState({ message: `${reason} Restarting the camera…` });
+    this.releaseCamera();
+    void this.startCamera().then(() => { if (getState().camera === 'live') setState({ calibrating: false, message: 'Camera restored.' }); });
+  }
+
+  async switchCamera() {
+    const devices = (await navigator.mediaDevices?.enumerateDevices?.() ?? []).filter((d) => d.kind === 'videoinput');
+    const current = this.stream?.getVideoTracks()[0]?.getSettings().deviceId;
+    const s = getState().settings;
+    if (devices.length > 1) {
+      this.deviceId = devices[(devices.findIndex((d) => d.deviceId === current) + 1) % devices.length].deviceId;
+    } else {
+      this.deviceId = undefined;
+      setState({ settings: { ...s, frontCamera: !s.frontCamera } });
+    }
+    const session = this.session;
+    stopStream(this.stream); this.stream = null;
+    try {
+      await this.openStream(session);
+      const track = (this.stream as MediaStream | null)?.getVideoTracks()[0];
+      const facing = track?.getSettings().facingMode;
+      // a rear camera must not be mirrored
+      if (facing) setState({ settings: { ...getState().settings, frontCamera: facing !== 'environment', mirror: facing !== 'environment' } });
+      this.smoother.reset();
+    } catch (e) { this.deviceId = undefined; this.cameraFailed(e); }
+  }
+
+  private feedback(kind: 'armed' | 'accepted' | 'rejected', text: string) {
+    clearTimeout(this.feedbackTimer);
+    setState({ feedback: { kind, text } });
+    this.feedbackTimer = window.setTimeout(() => setState({ feedback: null }), 1800);
   }
 
   private cameraFailed(e: unknown) {
     console.warn('camera', e);
     this.stopCamera();
-    setState({ camera: 'error', cameraError: cameraErrorMessage(e) });
+    setState({ screen: 'lab', camera: 'error', cameraError: cameraErrorMessage(e) });
   }
 
-  stopCamera() {
+  private releaseCamera() {
     this.vision?.close();
     this.vision = null;
     stopStream(this.stream);
     this.stream = null;
     this.video.srcObject = null;
+    this.hands.forEach((h) => h.hovered?.classList.remove('gesture-hover'));
+    this.hands.clear();
+    this.tracker.reset();
+  }
+
+  stopCamera() {
+    this.session++;
+    this.releaseCamera();
     this.controller.setHead(null);
     this.hands.clear();
     this.tracker.reset();
+    this.engine.setHands([]);
+    this.engine.shape = [1, 1];
     this.sizeKey = '';
     this.face = null;
-    setState({ camera: 'off', faceTracked: false, handCount: 0, calibrating: false, attach: 'free', grabbing: 0 });
+    setState({ camera: 'off', cameraNote: '', feedback: null, faceTracked: false, handCount: 0, calibrating: false, attach: 'free', grabbing: 0 });
     this.controller.recenter();
   }
 
@@ -177,9 +254,15 @@ export class Runtime {
     if (r.faceMs >= 0) this.diag.faceMs = r.faceMs;
     this.diag.handMs = r.handMs;
     this.diag.age = now - r.ts;
+    this.restarts = 0;
     if (r.face) {
       this.face = r.face;
-      this.controller.setHead(this.smoother.push(this.headPose(r.face.matrix), now));
+      const pose = this.smoother.push(this.headPose(r.face.matrix), now);
+      this.controller.setHead(pose);
+      if (r.face.shape) {
+        const e = new THREE.Euler().setFromQuaternion(pose.quaternion, 'YXZ');
+        this.shape.push(r.face.shape, this.video.videoWidth, this.video.videoHeight, e.y, e.x);
+      }
     }
     const t = thresholds(getState().settings.sensitivity);
     const tracks: HandTrack[] = this.tracker.update(r.hands, now);
@@ -192,8 +275,9 @@ export class Runtime {
         h = { gesture: new HandGesture(), dwell: new Dwell(getState().settings.dwellMs), owner: null, slider: null, feat: f, pts, cursor: f.indexTip, score: tr.score, hovered: null };
         this.hands.set(tr.id, h);
       }
-      h.feat = f; h.pts = pts; h.score = tr.score;
-      h.gesture.update(f, now, t);
+      h.feat = f; h.pts = pts; h.score = tr.score; h.world = tr.world;
+      // an uncertain detection may continue a grab but not start one
+      if (tr.score >= 0.6 || h.gesture.pinching) h.gesture.update(f, now, t);
       const target = h.gesture.pinching || f.pinchRatio < 0.7 ? f.pinchPoint : f.indexTip;
       // adaptive cursor smoothing: heavy when still, light when moving
       const a = Math.min(1, 0.25 + Math.hypot(target.x - h.cursor.x, target.y - h.cursor.y) / 60);
@@ -232,7 +316,8 @@ export class Runtime {
       if (h.dwell.update(hover ? elementKey(hover) : null, now)) { (hover as HTMLElement).click(); this.sound('select'); }
       if (h.gesture.pose === 'fist') { fists++; if (!ui) fistScene = true; }
       if (h.owner === 'ui' || (ui && !pinching)) continue;
-      if (h.gesture.pose === 'open' && !pinching) palm = id;
+      const still = Math.hypot(h.cursor.x - h.feat.indexTip.x, h.cursor.y - h.feat.indexTip.y) < h.feat.palm * 0.3;
+      if (h.gesture.pose === 'open' && !pinching && still) palm = id;
       out.push({ id, x: h.cursor.x, y: h.cursor.y, pinch: pinching, source: 'hand', size: h.feat.palm, pose: h.gesture.pose, roll: h.feat.roll, tilt: h.feat.tilt });
     }
     // open palm (hold) -> radial menu
@@ -281,7 +366,10 @@ export class Runtime {
 
   private bindDom() {
     const c = this.canvas;
-    c.addEventListener('pointerdown', (e) => {
+    // removed together on dispose (React mounts twice in development)
+    const on = <K extends keyof HTMLElementEventMap>(type: K, fn: (e: HTMLElementEventMap[K]) => void, options: AddEventListenerOptions = {}) =>
+      c.addEventListener(type, fn, { ...options, signal: this.listeners.signal });
+    on('pointerdown', (e) => {
       unlockAudio();
       c.setPointerCapture(e.pointerId);
       const translate = e.button === 2 || e.shiftKey;
@@ -290,7 +378,7 @@ export class Runtime {
         release: false, seen: false,
       });
     });
-    c.addEventListener('pointermove', (e) => {
+    on('pointermove', (e) => {
       const d = this.dom.get(`dom${e.pointerId}`);
       const at = this.local(e);
       this.engine.lensAt = at;
@@ -301,17 +389,18 @@ export class Runtime {
       const d = this.dom.get(`dom${e.pointerId}`);
       if (d) { d.release = true; d.p.cancelled = cancelled; Object.assign(d.p, this.local(e)); }
     };
-    c.addEventListener('pointerup', up(false));
-    c.addEventListener('pointercancel', up(true));
-    c.addEventListener('pointerleave', () => { this.mouse = null; });
-    c.addEventListener('contextmenu', (e) => e.preventDefault());
-    c.addEventListener('wheel', (e) => {
+    on('pointerup', up(false));
+    on('pointercancel', up(true));
+    on('pointerleave', () => { this.mouse = null; });
+    on('contextmenu', (e) => e.preventDefault());
+    on('wheel', (e) => {
       e.preventDefault();
       const s = getState();
       if (s.tool === 'slice' && s.slice.on) this.nudgeSlice(-Math.sign(e.deltaY) * 2);
       else this.controller.zoom(Math.exp(-e.deltaY * 0.001));
     }, { passive: false });
-    c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setState({ loadError: 'The graphics context was lost. Reload to restore the 3D view.' }); });
+    on('webglcontextlost' as keyof HTMLElementEventMap, (e) => { e.preventDefault(); setState({ message: 'Graphics context lost. Restoring…' }); });
+    on('webglcontextrestored' as keyof HTMLElementEventMap, () => { this.engine.restore(); this.sizeKey = ''; setState({ message: '3D view restored.' }); });
     window.addEventListener('keydown', this.onKey);
     window.addEventListener('resize', this.onResize);
     document.addEventListener('visibilitychange', this.onVisibility);
@@ -320,6 +409,7 @@ export class Runtime {
   private onResize = () => { this.sizeKey = ''; };
   private onVisibility = () => {
     this.stream?.getVideoTracks().forEach((t) => (t.enabled = !document.hidden));
+    if (!document.hidden && this.stream) { this.frameAt = performance.now(); this.lastResultAt = performance.now(); this.vision?.resume(); void this.video.play().catch(() => {}); }
     if (document.hidden) { this.hands.forEach((h) => h.gesture.cancel()); this.hands.clear(); this.tracker.reset(); }
   };
 
@@ -347,15 +437,19 @@ export class Runtime {
     // On narrow screens the bottom sheet covers the workspace: centre the model in what remains visible.
     const sheet = !live && r.width <= 760 ? this.stage.querySelector<HTMLElement>('.nl-right') : null;
     const shift = sheet ? Math.round(sheet.offsetHeight / 2) : 0;
-    const key = `${r.width}x${r.height}x${this.pixelRatio}x${live ? this.video.videoWidth : 0}x${shift}`;
+    const key = `${r.width}x${r.height}x${this.pixelRatio}x${live ? `${this.video.videoWidth}x${this.video.videoHeight}` : 0}x${shift}x${s.workstation && s.mode === 'mri' && !live}`;
     if (key === this.sizeKey || !r.width) return;
     this.sizeKey = key;
-    this.engine.setView(r.width, r.height, this.pixelRatio, live ? { w: this.video.videoWidth, h: this.video.videoHeight } : null, shift);
+    this.engine.setView(r.width, r.height, this.pixelRatio, live ? { w: this.video.videoWidth, h: this.video.videoHeight } : null, shift, s.workstation && s.mode === 'mri' && !live);
     this.overlay.width = r.width; this.overlay.height = r.height;
     this.diag.res = `${Math.round(r.width * this.pixelRatio)}×${Math.round(r.height * this.pixelRatio)}`;
     // Studio framing: keep the whole skull visible in portrait and landscape.
     const fit = Math.max(1, 0.66 / (r.width / r.height));
     this.controller.setHome(live ? 55 : 53 * fit);
+    // workstation quadrant: three-quarter view from above so the cut face is visible
+    const work = s.workstation && s.mode === 'mri' && !live;
+    if (work && !this.wasWork) { this.controller.recenter(); this.controller.rotate(-0.5, 0); this.controller.rotate(0, 0.55); }
+    this.wasWork = work;
   }
 
   private loop = (now: number) => {
@@ -367,9 +461,14 @@ export class Runtime {
     this.resize();
     let s = getState();
     if (s.screen !== 'lab') { if (this.engine.labelVolume) this.studioIdle(dt); }
+    // frozen-picture watchdog
+    if (s.camera === 'live' && this.stream) {
+      if (this.video.currentTime !== this.lastVideoTime) this.frameAt = now;
+      else if (now - this.frameAt > 5000) { this.frameAt = now; if (this.video.paused) void this.video.play().catch(() => {}); else this.recover('The camera picture froze.'); }
+    }
 
     if (this.vision && this.video.readyState >= 2 && this.video.currentTime !== this.lastVideoTime) {
-      const interval = s.settings.quality === 'performance' ? 66 : 31;
+      const interval = s.settings.quality === 'performance' ? 66 : 33;
       if (now - this.lastSubmit >= interval) {
         this.lastVideoTime = this.video.currentTime;
         this.lastSubmit = now;
@@ -381,7 +480,14 @@ export class Runtime {
 
     let pointers: Pointer[] = [];
     if (s.camera === 'live') {
-      const tracked = this.smoother.pose !== null && this.smoother.age(now) < Math.max(600, this.interval * 2.5);
+      const head = this.smoother.predict(now);
+      if (head) this.controller.setHead(head);
+      // eased, so detaching or re-attaching never makes the model jump in proportion
+      const goal = s.settings.faceFit && s.attach !== 'free' ? this.shape.scale() : [1, 1];
+      const ease = 1 - Math.exp(-dt * 6);
+      this.engine.shape = [this.engine.shape[0] + (goal[0] - this.engine.shape[0]) * ease, this.engine.shape[1] + (goal[1] - this.engine.shape[1]) * ease];
+      this.engine.setHands(s.settings.occlusion ? [...this.hands].filter(([, h]) => h.world).map(([id, h]) => ({ id, pts: h.pts, world: h.world! })) : [], s.settings.occlusionOffset);
+      const tracked = this.smoother.pose !== null && this.smoother.age(now) < Math.max(600, this.interval * 4.5);
       if (tracked !== s.faceTracked) { setState({ faceTracked: tracked }); if (tracked) this.sound('ready'); }
       // a stalled tracker must not leave a grab latched
       if (now - this.lastResultAt > Math.max(700, this.interval * 3)) this.hands.forEach((h) => h.gesture.cancel());
@@ -408,10 +514,29 @@ export class Runtime {
     // Tracking loss: keep the last pose and fade rather than teleport.
     const lost = s.camera === 'live' && s.attach === 'attached' && !s.faceTracked;
     this.canvas.style.opacity = lost ? (this.smoother.pose ? '0.3' : '0') : '1';
-    this.engine.render();
-    this.drawOverlay(s, pointers);
+    if (this.needsRender(now, s, pointers)) {
+      this.engine.render();
+      this.drawOverlay(s, pointers);
+      this.diag.renders++;
+    }
     this.measure(now);
   };
+
+  /** Render on demand when the view is static (saves battery); always render with a live camera. */
+  private needsRender(now: number, s: AppState, pointers: Pointer[]) {
+    const o = this.controller.object, l = this.engine.lensAt;
+    const next: unknown[] = [s, this.sizeKey, this.engine.hover, o.position.x, o.position.y, o.position.z, o.quaternion.x, o.quaternion.y, o.quaternion.z, o.quaternion.w, o.scale,
+      s.tool === 'magnifier' ? l?.x : 0, s.tool === 'magnifier' ? l?.y : 0, mri.modality, mri.window, mri.level, mri.overlay, this.engine.version];
+    const changed = next.some((v, i) => v !== this.drawn[i]);
+    this.drawn = next;
+    if (changed || pointers.length || s.camera === 'live') this.dirtyUntil = now + 2500;
+    // weak devices: leave the processor to tracking by drawing less often
+    const slow = this.diag.faceMs + this.diag.handMs > 250;
+    if (s.camera === 'live' && s.settings.quality !== 'high' && (slow || this.engine.lowPower) && now - this.renderedAt < (this.engine.lowPower ? 300 : 110)) return false;
+    if (now >= this.dirtyUntil) return false;
+    this.renderedAt = now;
+    return true;
+  }
 
   private studioIdle(dt: number) {
     if (!getState().settings.reducedMotion) this.controller.rotate(dt * 0.12, 0);
@@ -449,10 +574,11 @@ export class Runtime {
 
     if (s.settings.skeleton && s.camera === 'live') {
       for (const h of this.hands.values()) {
-        g.strokeStyle = 'rgba(0,229,255,.55)';
+        g.strokeStyle = 'rgba(0,229,255,.6)'; g.lineWidth = 1.5; g.shadowColor = '#00e5ff'; g.shadowBlur = 8;
         g.beginPath();
         CONNECTIONS.forEach(([a, b]) => { g.moveTo(X(h.pts[a].x), h.pts[a].y); g.lineTo(X(h.pts[b].x), h.pts[b].y); });
         g.stroke();
+        g.shadowBlur = 0; g.lineWidth = 1;
         h.pts.forEach((p, i) => {
           const tip = i === 4 || i === 8;
           g.fillStyle = tip ? (h.gesture.pinching ? '#64ffda' : '#e6f4ff') : '#00e5ff';
@@ -471,6 +597,8 @@ export class Runtime {
       g.lineWidth = 2;
       g.beginPath(); g.arc(x, y, h.gesture.pinching ? 8 : 13, 0, 7); g.stroke();
       const prog = Math.max(h.dwell.progress, h.gesture.pose === 'open' ? this.palmDwell.progress : 0, h.gesture.pose === 'fist' ? Math.max(this.fistDwell.progress, this.resetDwell.progress) : 0);
+      const word = h.gesture.pinching ? 'pinch ✓' : h.gesture.pose === 'other' ? '' : h.gesture.pose === 'open' ? 'open palm' : h.gesture.pose;
+      if (word) { g.fillStyle = h.gesture.pinching ? '#64ffda' : '#e6f4ff'; g.textAlign = 'center'; g.fillText(word, x, y - 26); g.textAlign = 'left'; }
       if (prog > 0) { g.strokeStyle = '#ffb454'; g.lineWidth = 4; g.beginPath(); g.arc(x, y, 19, -Math.PI / 2, -Math.PI / 2 + prog * Math.PI * 2); g.stroke(); }
     }
     if (s.screen !== 'lab' || s.mode === 'mri') return;
@@ -496,7 +624,7 @@ export class Runtime {
     // laterality markers follow the model
     const o = this.controller.object;
     const axis = new THREE.Vector3(1, 0, 0).applyQuaternion(o.quaternion);
-    for (const [x, text] of Math.abs(axis.z) < 0.8 ? ([[108, 'L'], [-108, 'R']] as const) : []) {
+    for (const [x, text] of !s.brainRef && Math.abs(axis.z) < 0.8 ? ([[108, 'L'], [-108, 'R']] as const) : []) {
       const w = new THREE.Vector3(x, 0, 0).multiplyScalar(o.scale).applyQuaternion(o.quaternion).add(o.position);
       const p = this.engine.project(w);
       g.fillStyle = 'rgba(230,244,255,.65)'; g.textAlign = 'center';
@@ -547,8 +675,13 @@ export class Runtime {
     const mem = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory;
     this.diag.heap = mem ? `${(mem.usedJSHeapSize / 1048576).toFixed(0)} MB JS heap` : 'not exposed by browser';
     const q = getState().settings.quality, dpr = window.devicePixelRatio || 1;
+    if (this.engine.lowPower && q !== 'high') { this.pixelRatio = 0.5; return; }
     if (q === 'auto') {
-      if (this.diag.fps < 27 && this.pixelRatio > 0.75) this.pixelRatio = Math.max(0.75, this.pixelRatio - 0.25);
+      // only adapt while the view is being redrawn, otherwise idle frames make the resolution oscillate
+      if (now >= this.dirtyUntil) return;
+      const floor = this.diag.faceMs + this.diag.handMs > 250 ? 0.5 : 0.75;
+      // idle frames are not rendered, so fps here is the display loop rate
+      if (this.diag.fps < 27 && this.pixelRatio > floor) this.pixelRatio = Math.max(floor, this.pixelRatio - 0.25);
       else if (this.diag.fps > 56 && this.pixelRatio < Math.min(dpr, 1.5)) this.pixelRatio = Math.min(dpr, this.pixelRatio + 0.25);
     } else this.pixelRatio = q === 'performance' ? Math.min(dpr, 1) : q === 'balanced' ? Math.min(dpr, 1.25) : Math.min(dpr, 2);
   }
@@ -565,7 +698,7 @@ export class Runtime {
   setMode(mode: Mode) {
     const s = getState();
     if (mode === 'mri') {
-      setState({ mode, radial: false, selected: null, tool: 'slice', slice: { ...s.slice, on: true, offset: 0, locked: false }, quiz: { ...s.quiz, active: false }, tour: null });
+      setState({ mode, brainRef: false, radial: false, selected: null, tool: 'slice', slice: { ...s.slice, on: true, offset: 0, locked: false }, quiz: { ...s.quiz, active: false }, tour: null });
       // The reference MRI is never shown anchored to the user's face.
       this.controller.recenter();
       // three-quarter view from above so that the cut face is visible
@@ -590,7 +723,7 @@ export class Runtime {
     this.engine.resetParts();
     setState({
       opacity: { ...FULL_OPACITY }, hidden: [], isolated: null, selected: null, explode: 0, brainOut: false,
-      slice: { ...defaultSlice }, frozen: false, tool: 'explore', mode: 'realistic', radial: false, labels: false, tour: null, quiz: { ...s.quiz, active: false, answered: null },
+      slice: { ...defaultSlice }, frozen: false, tool: 'explore', mode: 'realistic', radial: false, labels: false, workstation: false, brainRef: false, tour: null, quiz: { ...s.quiz, active: false, answered: null },
     });
     if (s.attach === 'free') this.controller.recenter();
     this.sound('lock');
@@ -650,6 +783,7 @@ export class Runtime {
 
   dispose() {
     this.dead = true;
+    this.listeners.abort();
     cancelAnimationFrame(this.raf);
     window.removeEventListener('keydown', this.onKey);
     window.removeEventListener('resize', this.onResize);
