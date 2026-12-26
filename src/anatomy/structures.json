@@ -1,1795 +1,1963 @@
 {
-"structures": [
-{
-"id": "frontal",
-"name": "Frontal bone",
-"latin": "Os frontale",
-"group": "bone",
-"side": "midline",
-"parent": "Neurocranium",
-"color": "#e69f00",
-"label": 1,
-"description": "Forms the forehead, the roofs of the orbits and the floor of the anterior cranial fossa. It meets the parietal bones at the coronal suture.",
-"source": "BodyParts3D 4.0 · FMA52734 · elements FJ3200",
-"centroid": [
-0.05,
-24.7,
-37.06
-],
-"min": [
--63.3,
--19.11,
-6.64
-],
-"max": [
-61.99,
-89.94,
-77.38
-],
-"voxels": 95378
-},
-{
-"id": "parietal_l",
-"name": "Left parietal bone",
-"latin": "Os parietale",
-"group": "bone",
-"side": "left",
-"parent": "Neurocranium",
-"color": "#56b4e9",
-"label": 2,
-"description": "Paired plates forming much of the roof and sides of the cranial vault. The two meet at the sagittal suture.",
-"source": "BodyParts3D 4.0 · FMA52789 · elements FJ3274",
-"centroid": [
-23.89,
-52.86,
--49.34
-],
-"min": [
--7.87,
--22.2,
--114.95
-],
-"max": [
-74.86,
-96.27,
-31.69
-],
-"voxels": 79546
-},
-{
-"id": "parietal_r",
-"name": "Right parietal bone",
-"latin": "Os parietale",
-"group": "bone",
-"side": "right",
-"parent": "Neurocranium",
-"color": "#3d8fc4",
-"label": 3,
-"description": "Paired plates forming much of the roof and sides of the cranial vault. The two meet at the sagittal suture.",
-"source": "BodyParts3D 4.0 · FMA52788 · elements FJ3380",
-"centroid": [
--27.8,
-51.23,
--48.35
-],
-"min": [
--76.19,
--22.12,
--114.83
-],
-"max": [
-5.0,
-96.27,
-27.89
-],
-"voxels": 78072
-},
-{
-"id": "temporal_l",
-"name": "Left temporal bone",
-"latin": "Os temporale",
-"group": "bone",
-"side": "left",
-"parent": "Neurocranium",
-"color": "#009e73",
-"label": 4,
-"description": "Forms the lower lateral skull and part of the cranial base. It houses the middle and inner ear and carries the mandibular fossa of the jaw joint.",
-"source": "BodyParts3D 4.0 · FMA52739 · elements FJ3281",
-"centroid": [
-46.6,
--30.13,
--16.61
-],
-"min": [
-11.62,
--64.52,
--64.93
-],
-"max": [
-72.59,
-11.46,
-33.57
-],
-"voxels": 37081
-},
-{
-"id": "temporal_r",
-"name": "Right temporal bone",
-"latin": "Os temporale",
-"group": "bone",
-"side": "right",
-"parent": "Neurocranium",
-"color": "#00805d",
-"label": 5,
-"description": "Forms the lower lateral skull and part of the cranial base. It houses the middle and inner ear and carries the mandibular fossa of the jaw joint.",
-"source": "BodyParts3D 4.0 · FMA52738 · elements FJ3386",
-"centroid": [
--48.31,
--29.86,
--16.82
-],
-"min": [
--73.99,
--64.43,
--64.99
-],
-"max": [
--12.7,
-11.53,
-33.74
-],
-"voxels": 37250
-},
-{
-"id": "occipital",
-"name": "Occipital bone",
-"latin": "Os occipitale",
-"group": "bone",
-"side": "midline",
-"parent": "Neurocranium",
-"color": "#cc79a7",
-"label": 6,
-"description": "Forms the back and base of the skull. The foramen magnum within it transmits the junction of brainstem and spinal cord.",
-"source": "BodyParts3D 4.0 · FMA52735 · elements FJ3309",
-"centroid": [
-0.43,
--14.36,
--75.73
-],
-"min": [
--61.96,
--62.23,
--118.0
-],
-"max": [
-60.71,
-44.51,
-0.96
-],
-"voxels": 85182
-},
-{
-"id": "sphenoid",
-"name": "Sphenoid bone",
-"latin": "Os sphenoidale",
-"group": "bone",
-"side": "midline",
-"parent": "Neurocranium",
-"color": "#d55e00",
-"label": 7,
-"description": "A central, butterfly-shaped bone of the cranial base that articulates with many other cranial bones. The sella turcica holds the pituitary gland.",
-"source": "BodyParts3D 4.0 · FMA52736 · elements FJ3394",
-"centroid": [
--0.56,
--23.59,
-16.71
-],
-"min": [
--56.32,
--61.09,
--9.59
-],
-"max": [
-55.03,
-8.46,
-45.02
-],
-"voxels": 47156
-},
-{
-"id": "ethmoid",
-"name": "Ethmoid bone",
-"latin": "Os ethmoidale",
-"group": "bone",
-"side": "midline",
-"parent": "Neurocranium",
-"color": "#f0e442",
-"label": 8,
-"description": "A delicate bone between the orbits contributing to the nasal cavity and septum. Its cribriform plate transmits olfactory nerve fibres.",
-"source": "BodyParts3D 4.0 · FMA52740 · elements FJ3199",
-"centroid": [
--0.8,
--27.42,
-42.51
-],
-"min": [
--21.51,
--42.72,
-19.82
-],
-"max": [
-20.2,
--7.66,
-67.2
-],
-"voxels": 16280
-},
-{
-"id": "nasal_l",
-"name": "Left nasal bone",
-"latin": "Os nasale",
-"group": "bone",
-"side": "left",
-"parent": "Viscerocranium",
-"color": "#a6cee3",
-"label": 9,
-"description": "Small paired bones forming the bridge of the nose.",
-"source": "BodyParts3D 4.0 · FMA53648 · elements FJ3272",
-"centroid": [
-1.21,
--20.56,
-78.0
-],
-"min": [
--2.52,
--38.15,
-69.29
-],
-"max": [
-7.2,
--6.51,
-89.47
-],
-"voxels": 861
-},
-{
-"id": "nasal_r",
-"name": "Right nasal bone",
-"latin": "Os nasale",
-"group": "bone",
-"side": "right",
-"parent": "Viscerocranium",
-"color": "#86aec3",
-"label": 10,
-"description": "Small paired bones forming the bridge of the nose.",
-"source": "BodyParts3D 4.0 · FMA53647 · elements FJ3378",
-"centroid": [
--4.25,
--21.8,
-78.8
-],
-"min": [
--9.15,
--38.83,
-69.59
-],
-"max": [
--0.74,
--6.81,
-90.83
-],
-"voxels": 752
-},
-{
-"id": "lacrimal_l",
-"name": "Left lacrimal bone",
-"latin": "Os lacrimale",
-"group": "bone",
-"side": "left",
-"parent": "Viscerocranium",
-"color": "#b2df8a",
-"label": 11,
-"description": "A very thin bone in the medial wall of the orbit, related to the drainage pathway for tears.",
-"source": "BodyParts3D 4.0 · FMA53646 · elements FJ3265",
-"centroid": [
-11.48,
--29.34,
-57.31
-],
-"min": [
-7.32,
--42.13,
-50.76
-],
-"max": [
-17.93,
--13.12,
-64.73
-],
-"voxels": 1090
-},
-{
-"id": "lacrimal_r",
-"name": "Right lacrimal bone",
-"latin": "Os lacrimale",
-"group": "bone",
-"side": "right",
-"parent": "Viscerocranium",
-"color": "#92bf6a",
-"label": 12,
-"description": "A very thin bone in the medial wall of the orbit, related to the drainage pathway for tears.",
-"source": "BodyParts3D 4.0 · FMA53645 · elements FJ3371",
-"centroid": [
--11.56,
--25.57,
-58.3
-],
-"min": [
--18.04,
--38.12,
-50.95
-],
-"max": [
--7.49,
--12.65,
-65.51
-],
-"voxels": 993
-},
-{
-"id": "zygomatic_l",
-"name": "Left zygomatic bone",
-"latin": "Os zygomaticum",
-"group": "bone",
-"side": "left",
-"parent": "Viscerocranium",
-"color": "#fb9a99",
-"label": 13,
-"description": "The cheekbone. It forms part of the lateral wall and floor of the orbit and joins the zygomatic arch.",
-"source": "BodyParts3D 4.0 · FMA52893 · elements FJ3287",
-"centroid": [
-45.91,
--34.2,
-43.23
-],
-"min": [
-31.89,
--59.38,
-21.74
-],
-"max": [
-63.24,
--3.26,
-61.43
-],
-"voxels": 5700
-},
-{
-"id": "zygomatic_r",
-"name": "Right zygomatic bone",
-"latin": "Os zygomaticum",
-"group": "bone",
-"side": "right",
-"parent": "Viscerocranium",
-"color": "#db7a79",
-"label": 14,
-"description": "The cheekbone. It forms part of the lateral wall and floor of the orbit and joins the zygomatic arch.",
-"source": "BodyParts3D 4.0 · FMA52892 · elements FJ3392",
-"centroid": [
--46.69,
--36.15,
-44.12
-],
-"min": [
--64.58,
--59.36,
-21.77
-],
-"max": [
--33.23,
--3.36,
-61.45
-],
-"voxels": 5771
-},
-{
-"id": "maxilla_l",
-"name": "Left maxilla",
-"latin": "Maxilla",
-"group": "bone",
-"side": "left",
-"parent": "Viscerocranium",
-"color": "#cab2d6",
-"label": 15,
-"description": "Forms the upper jaw, much of the hard palate, part of the orbital floor and the sides of the nasal opening.",
-"source": "BodyParts3D 4.0 · FMA53650 · elements FJ3269",
-"centroid": [
-17.52,
--55.88,
-54.96
-],
-"min": [
--3.07,
--76.01,
-26.81
-],
-"max": [
-45.8,
--6.71,
-82.88
-],
-"voxels": 24721
-},
-{
-"id": "maxilla_r",
-"name": "Right maxilla",
-"latin": "Maxilla",
-"group": "bone",
-"side": "right",
-"parent": "Viscerocranium",
-"color": "#aa92b6",
-"label": 16,
-"description": "Forms the upper jaw, much of the hard palate, part of the orbital floor and the sides of the nasal opening.",
-"source": "BodyParts3D 4.0 · FMA53649 · elements FJ3375",
-"centroid": [
--19.45,
--55.37,
-54.91
-],
-"min": [
--47.61,
--76.01,
-29.37
-],
-"max": [
--0.25,
--6.65,
-84.03
-],
-"voxels": 23236
-},
-{
-"id": "palatine_l",
-"name": "Left palatine bone",
-"latin": "Os palatinum",
-"group": "bone",
-"side": "left",
-"parent": "Viscerocranium",
-"color": "#fdbf6f",
-"label": 17,
-"description": "An L-shaped bone contributing to the back of the hard palate, the nasal cavity and the orbit.",
-"source": "BodyParts3D 4.0 · FMA53656 · elements FJ3273",
-"centroid": [
-12.77,
--48.32,
-29.53
-],
-"min": [
--1.54,
--69.84,
-3.32
-],
-"max": [
-27.46,
--26.6,
-49.96
-],
-"voxels": 4509
-},
-{
-"id": "palatine_r",
-"name": "Right palatine bone",
-"latin": "Os palatinum",
-"group": "bone",
-"side": "right",
-"parent": "Viscerocranium",
-"color": "#dd9f4f",
-"label": 18,
-"description": "An L-shaped bone contributing to the back of the hard palate, the nasal cavity and the orbit.",
-"source": "BodyParts3D 4.0 · FMA53655 · elements FJ3379",
-"centroid": [
--14.15,
--48.7,
-30.04
-],
-"min": [
--28.81,
--69.55,
-3.31
-],
-"max": [
-0.15,
--26.66,
-49.91
-],
-"voxels": 4326
-},
-{
-"id": "concha_l",
-"name": "Left inferior nasal concha",
-"latin": "Concha nasalis inferior",
-"group": "bone",
-"side": "left",
-"parent": "Viscerocranium",
-"color": "#7fcdbb",
-"label": 19,
-"description": "A scroll of bone on the lateral wall of the nasal cavity that increases the mucosal surface area for conditioning inhaled air.",
-"source": "BodyParts3D 4.0 · FMA54738 · elements FJ3263",
-"centroid": [
-10.46,
--49.76,
-55.44
-],
-"min": [
-4.59,
--57.34,
-33.95
-],
-"max": [
-15.94,
--41.95,
-69.48
-],
-"voxels": 1022
-},
-{
-"id": "concha_r",
-"name": "Right inferior nasal concha",
-"latin": "Concha nasalis inferior",
-"group": "bone",
-"side": "right",
-"parent": "Viscerocranium",
-"color": "#5fad9b",
-"label": 20,
-"description": "A scroll of bone on the lateral wall of the nasal cavity that increases the mucosal surface area for conditioning inhaled air.",
-"source": "BodyParts3D 4.0 · FMA54737 · elements FJ3369",
-"centroid": [
--11.89,
--51.77,
-49.35
-],
-"min": [
--16.53,
--61.48,
-29.96
-],
-"max": [
--6.69,
--41.52,
-66.33
-],
-"voxels": 949
-},
-{
-"id": "vomer",
-"name": "Vomer",
-"latin": "Vomer",
-"group": "bone",
-"side": "midline",
-"parent": "Viscerocranium",
-"color": "#8da0cb",
-"label": 21,
-"description": "A thin midline bone forming the lower back part of the nasal septum.",
-"source": "BodyParts3D 4.0 · FMA9710 · elements FJ3395",
-"centroid": [
--0.66,
--44.38,
-33.97
-],
-"min": [
--6.11,
--65.41,
-10.75
-],
-"max": [
-4.81,
--21.89,
-65.81
-],
-"voxels": 2526
-},
-{
-"id": "mandible",
-"name": "Mandible",
-"latin": "Mandibula",
-"group": "mandible",
-"side": "midline",
-"parent": "Viscerocranium",
-"color": "#e78ac3",
-"label": 22,
-"description": "The lower jaw. It carries the lower teeth and articulates with the temporal bones at the temporomandibular joints.",
-"source": "BodyParts3D 4.0 · FMA52748 · elements FJ3289",
-"centroid": [
--0.64,
--78.91,
-33.23
-],
-"min": [
--53.85,
--118.37,
--10.15
-],
-"max": [
-52.55,
--33.9,
-73.83
-],
-"voxels": 52672
-},
-{
-"id": "teeth_upper",
-"name": "Upper teeth",
-"latin": "Dentes superiores",
-"group": "teeth",
-"side": "midline",
-"parent": "Dentition",
-"color": "#f7f3e8",
-"label": 23,
-"description": "Teeth of the maxillary dental arch, as modelled in the source specimen.",
-"source": "BodyParts3D 4.0 · FMA12516 · elements FJ1261, FJ1262, FJ1263, FJ1264, FJ1265, FJ1266…",
-"centroid": [
--0.65,
--71.92,
-59.76
-],
-"min": [
--31.19,
--88.33,
-34.81
-],
-"max": [
-29.89,
--55.48,
-83.35
-],
-"voxels": 12134
-},
-{
-"id": "teeth_lower",
-"name": "Lower teeth",
-"latin": "Dentes inferiores",
-"group": "teeth",
-"side": "midline",
-"parent": "Dentition",
-"color": "#efe9da",
-"label": 24,
-"description": "Teeth of the mandibular dental arch, as modelled in the source specimen.",
-"source": "BodyParts3D 4.0 · FMA12516 · elements FJ1254, FJ1255, FJ1256, FJ1257, FJ1258, FJ1259…",
-"centroid": [
--0.64,
--92.3,
-55.08
-],
-"min": [
--33.45,
--112.85,
-26.34
-],
-"max": [
-32.16,
--76.83,
-78.5
-],
-"voxels": 10276
-},
-{
-"id": "lobe_frontal_l",
-"name": "Left frontal lobe",
-"latin": "Lobus frontalis",
-"group": "cortex",
-"side": "left",
-"parent": "Cerebral hemisphere",
-"color": "#4477aa",
-"label": 25,
-"description": "Lies anterior to the central sulcus. It contributes, with wider brain networks, to voluntary movement, planning, language production and behavioural regulation.",
-"source": "BodyParts3D 4.0 · FMA72970 · elements FJ1744, FJ1787, FJ1800, FJ1833",
-"centroid": [
-25.96,
-51.7,
-7.42
-],
-"min": [
-0.19,
-6.9,
--60.73
-],
-"max": [
-62.89,
-90.46,
-69.68
-],
-"voxels": 106647
-},
-{
-"id": "lobe_frontal_r",
-"name": "Right frontal lobe",
-"latin": "Lobus frontalis",
-"group": "cortex",
-"side": "right",
-"parent": "Cerebral hemisphere",
-"color": "#5d90c4",
-"label": 26,
-"description": "Lies anterior to the central sulcus. It contributes, with wider brain networks, to voluntary movement, planning, language production and behavioural regulation.",
-"source": "BodyParts3D 4.0 · FMA72969 · elements FJ1745, FJ1788, FJ1801, FJ1834",
-"centroid": [
--26.93,
-51.87,
-6.57
-],
-"min": [
--64.15,
-6.48,
--60.65
-],
-"max": [
--1.55,
-90.42,
-69.67
-],
-"voxels": 106708
-},
-{
-"id": "lobe_parietal_l",
-"name": "Left parietal lobe",
-"latin": "Lobus parietalis",
-"group": "cortex",
-"side": "left",
-"parent": "Cerebral hemisphere",
-"color": "#ee6677",
-"label": 27,
-"description": "Lies behind the central sulcus. It takes part in processing body sensation and in integrating information used for attention and spatial behaviour.",
-"source": "BodyParts3D 4.0 · FMA72974 · elements FJ1732, FJ1797, FJ1835, FJ1841",
-"centroid": [
-31.58,
-42.35,
--64.48
-],
-"min": [
-0.18,
--0.71,
--106.3
-],
-"max": [
-68.79,
-83.68,
--12.08
-],
-"voxels": 94939
-},
-{
-"id": "lobe_parietal_r",
-"name": "Right parietal lobe",
-"latin": "Lobus parietalis",
-"group": "cortex",
-"side": "right",
-"parent": "Cerebral hemisphere",
-"color": "#f4828f",
-"label": 28,
-"description": "Lies behind the central sulcus. It takes part in processing body sensation and in integrating information used for attention and spatial behaviour.",
-"source": "BodyParts3D 4.0 · FMA72973 · elements FJ1733, FJ1798, FJ1836, FJ1842",
-"centroid": [
--32.41,
-42.18,
--64.49
-],
-"min": [
--69.71,
--0.61,
--106.46
-],
-"max": [
--1.45,
-83.69,
--12.23
-],
-"voxels": 95131
-},
-{
-"id": "lobe_temporal_l",
-"name": "Left temporal lobe",
-"latin": "Lobus temporalis",
-"group": "cortex",
-"side": "left",
-"parent": "Cerebral hemisphere",
-"color": "#228833",
-"label": 29,
-"description": "Lies below the lateral sulcus. Its areas participate in hearing, language comprehension, object recognition and, with deeper structures, memory.",
-"source": "BodyParts3D 4.0 · FMA72972 · elements FJ1746, FJ1783, FJ1785, FJ1789",
-"centroid": [
-40.15,
--6.87,
--25.75
-],
-"min": [
-8.93,
--26.5,
--86.01
-],
-"max": [
-68.89,
-15.85,
-24.95
-],
-"voxels": 50156
-},
-{
-"id": "lobe_temporal_r",
-"name": "Right temporal lobe",
-"latin": "Lobus temporalis",
-"group": "cortex",
-"side": "right",
-"parent": "Cerebral hemisphere",
-"color": "#3aa24c",
-"label": 30,
-"description": "Lies below the lateral sulcus. Its areas participate in hearing, language comprehension, object recognition and, with deeper structures, memory.",
-"source": "BodyParts3D 4.0 · FMA72971 · elements FJ1747, FJ1784, FJ1786, FJ1790",
-"centroid": [
--40.65,
--7.17,
--24.99
-],
-"min": [
--69.94,
--26.45,
--85.71
-],
-"max": [
--10.18,
-15.7,
-24.95
-],
-"voxels": 49963
-},
-{
-"id": "lobe_occipital_l",
-"name": "Left occipital lobe",
-"latin": "Lobus occipitalis",
-"group": "cortex",
-"side": "left",
-"parent": "Cerebral hemisphere",
-"color": "#ccbb44",
-"label": 31,
-"description": "The most posterior lobe. It contains the primary visual cortex and many further visual processing areas.",
-"source": "BodyParts3D 4.0 · FMA72976 · elements FJ1791",
-"centroid": [
-17.44,
-0.62,
--84.53
-],
-"min": [
-0.11,
--22.22,
--110.33
-],
-"max": [
-43.53,
-31.53,
--47.07
-],
-"voxels": 36928
-},
-{
-"id": "lobe_occipital_r",
-"name": "Right occipital lobe",
-"latin": "Lobus occipitalis",
-"group": "cortex",
-"side": "right",
-"parent": "Cerebral hemisphere",
-"color": "#ddce62",
-"label": 32,
-"description": "The most posterior lobe. It contains the primary visual cortex and many further visual processing areas.",
-"source": "BodyParts3D 4.0 · FMA72975 · elements FJ1792",
-"centroid": [
--19.9,
-0.32,
--84.51
-],
-"min": [
--44.82,
--22.26,
--110.26
-],
-"max": [
--1.56,
-31.56,
--47.05
-],
-"voxels": 36603
-},
-{
-"id": "insula_l",
-"name": "Left insula",
-"latin": "Insula",
-"group": "cortex",
-"side": "left",
-"parent": "Cerebral hemisphere",
-"color": "#aa3377",
-"label": 33,
-"description": "Cortex buried deep in the lateral sulcus. It is involved in networks for internal body sensation, taste and salience.",
-"source": "BodyParts3D 4.0 · FMA72978 · elements FJ1748",
-"centroid": [
-36.14,
-24.42,
--0.99
-],
-"min": [
-25.02,
-5.53,
--29.36
-],
-"max": [
-44.28,
-40.1,
-22.27
-],
-"voxels": 11222
-},
-{
-"id": "limbic_l",
-"name": "Left cingulate and limbic cortex",
-"latin": "Gyrus cinguli",
-"group": "cortex",
-"side": "left",
-"parent": "Cerebral hemisphere",
-"color": "#66ccee",
-"label": 34,
-"description": "Medial cortex arching around the corpus callosum, participating in networks related to attention, emotion and memory.",
-"source": "BodyParts3D 4.0 · FMA72981 · elements FJ1739",
-"centroid": [
-8.52,
-30.4,
--19.71
-],
-"min": [
-0.04,
--9.42,
--69.27
-],
-"max": [
-28.33,
-57.23,
-42.07
-],
-"voxels": 15214
-},
-{
-"id": "insula_r",
-"name": "Right insula",
-"latin": "Insula",
-"group": "cortex",
-"side": "right",
-"parent": "Cerebral hemisphere",
-"color": "#c04c90",
-"label": 35,
-"description": "Cortex buried deep in the lateral sulcus. It is involved in networks for internal body sensation, taste and salience.",
-"source": "BodyParts3D 4.0 · FMA72977 · elements FJ1749",
-"centroid": [
--37.34,
-24.01,
--0.84
-],
-"min": [
--45.59,
-5.58,
--29.32
-],
-"max": [
--26.34,
-40.06,
-22.42
-],
-"voxels": 11227
-},
-{
-"id": "limbic_r",
-"name": "Right cingulate and limbic cortex",
-"latin": "Gyrus cinguli",
-"group": "cortex",
-"side": "right",
-"parent": "Cerebral hemisphere",
-"color": "#86dcf6",
-"label": 36,
-"description": "Medial cortex arching around the corpus callosum, participating in networks related to attention, emotion and memory.",
-"source": "BodyParts3D 4.0 · FMA72980 · elements FJ1740",
-"centroid": [
--9.44,
-31.06,
--15.69
-],
-"min": [
--29.62,
--9.39,
--69.17
-],
-"max": [
--1.45,
-57.22,
-42.11
-],
-"voxels": 15453
-},
-{
-"id": "cerebellum_l",
-"name": "Left cerebellar hemisphere",
-"latin": "Cerebellum",
-"group": "cerebellum",
-"side": "left",
-"parent": "Cerebellum",
-"color": "#e8833a",
-"label": 37,
-"description": "The cerebellum helps coordinate and calibrate movement and balance, and also participates in some cognitive functions.",
-"source": "BodyParts3D 4.0 · FMA67944 · elements FJ1781",
-"centroid": [
-14.76,
--27.84,
--55.79
-],
-"min": [
--0.65,
--52.74,
--87.83
-],
-"max": [
-52.61,
-0.51,
--31.55
-],
-"voxels": 58867
-},
-{
-"id": "cerebellum_r",
-"name": "Right cerebellar hemisphere",
-"latin": "Cerebellum",
-"group": "cerebellum",
-"side": "right",
-"parent": "Cerebellum",
-"color": "#f09a57",
-"label": 38,
-"description": "The cerebellum helps coordinate and calibrate movement and balance, and also participates in some cognitive functions.",
-"source": "BodyParts3D 4.0 · FMA67944 · elements FJ1830",
-"centroid": [
--16.19,
--28.08,
--55.87
-],
-"min": [
--53.93,
--52.76,
--87.82
-],
-"max": [
--0.65,
-0.5,
--31.53
-],
-"voxels": 59190
-},
-{
-"id": "midbrain",
-"name": "Midbrain",
-"latin": "Mesencephalon",
-"group": "brainstem",
-"side": "midline",
-"parent": "Brainstem",
-"color": "#b07aa1",
-"label": 39,
-"description": "The uppermost part of the brainstem. It includes pathways and nuclei involved in eye movement, visual and auditory reflexes and motor control.",
-"source": "BodyParts3D 4.0 · FMA61993 · elements FJ1738, FJ1762, FJ1770, FJ1779, FJ1810, FJ1817…",
-"centroid": [
--0.69,
--2.41,
--22.02
-],
-"min": [
--15.32,
--11.51,
--33.42
-],
-"max": [
-14.01,
-6.36,
--4.05
-],
-"voxels": 7726
-},
-{
-"id": "pons",
-"name": "Pons",
-"latin": "Pons",
-"group": "brainstem",
-"side": "midline",
-"parent": "Brainstem",
-"color": "#9c5f8f",
-"label": 40,
-"description": "The bulging middle part of the brainstem, linking with the cerebellum and containing several cranial nerve nuclei.",
-"source": "BodyParts3D 4.0 · FMA67943 · elements FJ1775, FJ1822",
-"centroid": [
--0.49,
--24.49,
--20.59
-],
-"min": [
--21.75,
--37.93,
--37.42
-],
-"max": [
-20.45,
--9.31,
--3.01
-],
-"voxels": 22046
-},
-{
-"id": "medulla",
-"name": "Medulla oblongata",
-"latin": "Medulla oblongata",
-"group": "brainstem",
-"side": "midline",
-"parent": "Brainstem",
-"color": "#86487a",
-"label": 41,
-"description": "The lowest part of the brainstem, continuous with the spinal cord. It contains centres important for breathing and circulation.",
-"source": "BodyParts3D 4.0 · FMA62004 · elements FJ1769, FJ1831",
-"centroid": [
--0.44,
--46.58,
--30.84
-],
-"min": [
--14.02,
--75.5,
--48.76
-],
-"max": [
-12.71,
--34.22,
--15.56
-],
-"voxels": 10552
-},
-{
-"id": "white_l",
-"name": "Left cerebral white matter",
-"latin": "Substantia alba",
-"group": "white",
-"side": "left",
-"parent": "Cerebral hemisphere",
-"color": "#e8e2d0",
-"label": 42,
-"description": "Myelinated nerve fibres connecting cortical areas with one another and with deeper structures. Includes the internal capsule.",
-"source": "BodyParts3D 4.0 · FMA260794 · elements FJ1750, FJ1758",
-"centroid": [
-24.89,
-26.29,
--25.72
-],
-"min": [
-2.97,
--18.09,
--100.68
-],
-"max": [
-62.46,
-82.94,
-62.42
-],
-"voxels": 182255
-},
-{
-"id": "white_r",
-"name": "Right cerebral white matter",
-"latin": "Substantia alba",
-"group": "white",
-"side": "right",
-"parent": "Cerebral hemisphere",
-"color": "#ddd7c5",
-"label": 43,
-"description": "Myelinated nerve fibres connecting cortical areas with one another and with deeper structures. Includes the internal capsule.",
-"source": "BodyParts3D 4.0 · FMA260791 · elements FJ1751, FJ1806",
-"centroid": [
--26.19,
-26.35,
--25.85
-],
-"min": [
--63.79,
--18.08,
--100.63
-],
-"max": [
--4.45,
-83.0,
-62.54
-],
-"voxels": 182114
-},
-{
-"id": "callosum",
-"name": "Corpus callosum",
-"latin": "Corpus callosum",
-"group": "deep",
-"side": "midline",
-"parent": "White matter",
-"color": "#ffd166",
-"label": 44,
-"description": "The largest commissure: a broad band of fibres connecting the two cerebral hemispheres.",
-"source": "BodyParts3D 4.0 · FMA86464 · elements FJ1742",
-"centroid": [
--0.63,
-26.94,
--14.17
-],
-"min": [
--26.56,
-4.41,
--60.57
-],
-"max": [
-25.24,
-43.26,
-31.06
-],
-"voxels": 25538
-},
-{
-"id": "thalamus_l",
-"name": "Left thalamus",
-"latin": "Thalamus",
-"group": "deep",
-"side": "left",
-"parent": "Diencephalon",
-"color": "#06d6a0",
-"label": 45,
-"description": "A nuclear mass that relays and integrates information travelling to and from the cerebral cortex.",
-"source": "BodyParts3D 4.0 · FMA258716 · elements FJ1782",
-"centroid": [
-11.96,
-13.52,
--21.9
-],
-"min": [
--0.09,
-2.07,
--38.19
-],
-"max": [
-23.37,
-25.75,
--1.6
-],
-"voxels": 8744
-},
-{
-"id": "thalamus_r",
-"name": "Right thalamus",
-"latin": "Thalamus",
-"group": "deep",
-"side": "right",
-"parent": "Diencephalon",
-"color": "#2ce6b4",
-"label": 46,
-"description": "A nuclear mass that relays and integrates information travelling to and from the cerebral cortex.",
-"source": "BodyParts3D 4.0 · FMA258714 · elements FJ1827",
-"centroid": [
--12.94,
-13.3,
--21.7
-],
-"min": [
--24.61,
-2.13,
--38.13
-],
-"max": [
--1.25,
-25.72,
--1.63
-],
-"voxels": 8634
-},
-{
-"id": "hippocampus_l",
-"name": "Left hippocampus",
-"latin": "Hippocampus",
-"group": "deep",
-"side": "left",
-"parent": "Medial temporal lobe",
-"color": "#ff5d8f",
-"label": 47,
-"description": "A curved structure in the medial temporal lobe that is important, within wider memory networks, for forming new episodic memories.",
-"source": "BodyParts3D 4.0 · FMA72714 · elements FJ1759",
-"centroid": [
-26.71,
--1.74,
--20.51
-],
-"min": [
-16.64,
--10.75,
--40.55
-],
-"max": [
-36.6,
-11.24,
-2.34
-],
-"voxels": 2172
-},
-{
-"id": "hippocampus_r",
-"name": "Right hippocampus",
-"latin": "Hippocampus",
-"group": "deep",
-"side": "right",
-"parent": "Medial temporal lobe",
-"color": "#ff7aa5",
-"label": 48,
-"description": "A curved structure in the medial temporal lobe that is important, within wider memory networks, for forming new episodic memories.",
-"source": "BodyParts3D 4.0 · FMA72713 · elements FJ1807",
-"centroid": [
--27.99,
--1.96,
--19.81
-],
-"min": [
--37.91,
--10.73,
--40.48
-],
-"max": [
--17.91,
-11.24,
-2.37
-],
-"voxels": 2158
-},
-{
-"id": "amygdala_l",
-"name": "Left amygdala",
-"latin": "Corpus amygdaloideum",
-"group": "deep",
-"side": "left",
-"parent": "Medial temporal lobe",
-"color": "#f94144",
-"label": 49,
-"description": "A group of nuclei involved in networks that evaluate emotionally significant stimuli.",
-"source": "BodyParts3D 4.0 · FMA72833 · elements FJ1753",
-"centroid": [
-25.25,
--1.53,
--0.39
-],
-"min": [
-16.25,
--8.01,
--10.75
-],
-"max": [
-33.39,
-4.79,
-7.59
-],
-"voxels": 1520
-},
-{
-"id": "amygdala_r",
-"name": "Right amygdala",
-"latin": "Corpus amygdaloideum",
-"group": "deep",
-"side": "right",
-"parent": "Medial temporal lobe",
-"color": "#fb6063",
-"label": 50,
-"description": "A group of nuclei involved in networks that evaluate emotionally significant stimuli.",
-"source": "BodyParts3D 4.0 · FMA72832 · elements FJ1829",
-"centroid": [
--26.96,
--1.59,
--0.48
-],
-"min": [
--34.63,
--8.07,
--10.87
-],
-"max": [
--17.58,
-4.69,
-7.51
-],
-"voxels": 1523
-},
-{
-"id": "caudate_l",
-"name": "Left caudate nucleus",
-"latin": "Nucleus caudatus",
-"group": "deep",
-"side": "left",
-"parent": "Basal ganglia",
-"color": "#43aa8b",
-"label": 51,
-"description": "A C-shaped part of the basal ganglia, involved in circuits for action selection and learning.",
-"source": "BodyParts3D 4.0 · FMA72827 · elements FJ1754",
-"centroid": [
-17.59,
-17.44,
--6.63
-],
-"min": [
-1.9,
-0.26,
--39.64
-],
-"max": [
-33.68,
-37.32,
-23.94
-],
-"voxels": 7339
-},
-{
-"id": "caudate_r",
-"name": "Right caudate nucleus",
-"latin": "Nucleus caudatus",
-"group": "deep",
-"side": "right",
-"parent": "Basal ganglia",
-"color": "#5cc0a2",
-"label": 52,
-"description": "A C-shaped part of the basal ganglia, involved in circuits for action selection and learning.",
-"source": "BodyParts3D 4.0 · FMA72826 · elements FJ1802",
-"centroid": [
--18.85,
-17.37,
--6.53
-],
-"min": [
--35.01,
-0.27,
--39.63
-],
-"max": [
--3.2,
-37.35,
-23.93
-],
-"voxels": 7350
-},
-{
-"id": "putamen_l",
-"name": "Left putamen",
-"latin": "Putamen",
-"group": "deep",
-"side": "left",
-"parent": "Basal ganglia",
-"color": "#577590",
-"label": 53,
-"description": "Part of the basal ganglia, involved in circuits that regulate movement and habit learning.",
-"source": "BodyParts3D 4.0 · FMA72829 · elements FJ1776",
-"centroid": [
-26.45,
-16.78,
--3.24
-],
-"min": [
-16.19,
-5.43,
--24.47
-],
-"max": [
-34.44,
-31.54,
-18.37
-],
-"voxels": 5959
-},
-{
-"id": "putamen_r",
-"name": "Right putamen",
-"latin": "Putamen",
-"group": "deep",
-"side": "right",
-"parent": "Basal ganglia",
-"color": "#7090ab",
-"label": 54,
-"description": "Part of the basal ganglia, involved in circuits that regulate movement and habit learning.",
-"source": "BodyParts3D 4.0 · FMA72828 · elements FJ1823",
-"centroid": [
--27.79,
-16.73,
--3.12
-],
-"min": [
--35.75,
-5.43,
--24.47
-],
-"max": [
--17.47,
-31.54,
-18.37
-],
-"voxels": 5954
-},
-{
-"id": "pallidus_l",
-"name": "Left globus pallidus",
-"latin": "Globus pallidus",
-"group": "deep",
-"side": "left",
-"parent": "Basal ganglia",
-"color": "#90be6d",
-"label": 55,
-"description": "A basal ganglia structure providing major output from the motor and associative loops.",
-"source": "BodyParts3D 4.0 · FMA72831 · elements FJ1757",
-"centroid": [
-21.94,
-14.33,
--3.64
-],
-"min": [
-12.28,
-6.31,
--19.78
-],
-"max": [
-29.02,
-23.61,
-9.5
-],
-"voxels": 2526
-},
-{
-"id": "pallidus_r",
-"name": "Right globus pallidus",
-"latin": "Globus pallidus",
-"group": "deep",
-"side": "right",
-"parent": "Basal ganglia",
-"color": "#a5d182",
-"label": 56,
-"description": "A basal ganglia structure providing major output from the motor and associative loops.",
-"source": "BodyParts3D 4.0 · FMA72830 · elements FJ1805",
-"centroid": [
--23.44,
-14.21,
--4.01
-],
-"min": [
--30.33,
-6.31,
--19.78
-],
-"max": [
--13.59,
-23.61,
-9.5
-],
-"voxels": 2535
-},
-{
-"id": "hypothalamus",
-"name": "Hypothalamus",
-"latin": "Hypothalamus",
-"group": "deep",
-"side": "midline",
-"parent": "Diencephalon",
-"color": "#f8961e",
-"label": 57,
-"description": "A small region below the thalamus that helps regulate temperature, appetite, sleep and hormone release.",
-"source": "BodyParts3D 4.0 · FMA62008 · elements FJ1760, FJ1780, FJ1808, FJ1828",
-"centroid": [
--0.67,
-1.59,
-0.7
-],
-"min": [
--9.25,
--7.88,
--7.76
-],
-"max": [
-7.94,
-12.1,
-10.18
-],
-"voxels": 1544
-},
-{
-"id": "pituitary",
-"name": "Pituitary gland",
-"latin": "Hypophysis",
-"group": "deep",
-"side": "midline",
-"parent": "Diencephalon",
-"color": "#c77dff",
-"label": 58,
-"description": "An endocrine gland seated in the sella turcica of the sphenoid and connected to the hypothalamus.",
-"source": "BodyParts3D 4.0 · FMA13889 · elements FJ1796",
-"centroid": [
--0.58,
--11.78,
-5.38
-],
-"min": [
--6.79,
--17.43,
-1.11
-],
-"max": [
-5.52,
--4.46,
-10.56
-],
-"voxels": 626
-},
-{
-"id": "ventricle_l",
-"name": "Left lateral ventricle",
-"latin": "Ventriculus lateralis",
-"group": "ventricle",
-"side": "left",
-"parent": "Ventricular system",
-"color": "#00b4d8",
-"label": 59,
-"description": "A C-shaped cavity within each cerebral hemisphere, containing cerebrospinal fluid.",
-"source": "BodyParts3D 4.0 · FMA78450 · elements FJ1767",
-"centroid": [
-16.35,
-15.25,
--16.39
-],
-"min": [
--0.45,
--9.69,
--82.39
-],
-"max": [
-38.1,
-39.34,
-26.94
-],
-"voxels": 13209
-},
-{
-"id": "ventricle_r",
-"name": "Right lateral ventricle",
-"latin": "Ventriculus lateralis",
-"group": "ventricle",
-"side": "right",
-"parent": "Ventricular system",
-"color": "#23c4e4",
-"label": 60,
-"description": "A C-shaped cavity within each cerebral hemisphere, containing cerebrospinal fluid.",
-"source": "BodyParts3D 4.0 · FMA78449 · elements FJ1814",
-"centroid": [
--17.9,
-15.0,
--16.37
-],
-"min": [
--39.41,
--9.69,
--82.39
-],
-"max": [
--0.85,
-39.34,
-26.94
-],
-"voxels": 13196
-},
-{
-"id": "ventricle3",
-"name": "Third ventricle",
-"latin": "Ventriculus tertius",
-"group": "ventricle",
-"side": "midline",
-"parent": "Ventricular system",
-"color": "#0096c7",
-"label": 61,
-"description": "A narrow midline cavity between the two halves of the diencephalon.",
-"source": "BodyParts3D 4.0 · FMA78454 · elements FJ1730",
-"centroid": [
--0.66,
-10.68,
--12.24
-],
-"min": [
--4.56,
--2.42,
--34.95
-],
-"max": [
-3.21,
-20.69,
-5.16
-],
-"voxels": 2360
-},
-{
-"id": "ventricle4",
-"name": "Fourth ventricle",
-"latin": "Ventriculus quartus",
-"group": "ventricle",
-"side": "midline",
-"parent": "Ventricular system",
-"color": "#0077b6",
-"label": 62,
-"description": "A cavity between the brainstem and cerebellum, continuous with the cerebral aqueduct above.",
-"source": "BodyParts3D 4.0 · FMA78469 · elements FJ1731",
-"centroid": [
--0.76,
--33.17,
--37.16
-],
-"min": [
--14.79,
--48.89,
--48.68
-],
-"max": [
-13.48,
--11.16,
--25.23
-],
-"voxels": 2522
-},
-{
-"id": "skin",
-"name": "Skin surface (reference specimen)",
-"latin": "Cutis",
-"group": "skin",
-"side": "midline",
-"parent": "Head",
-"color": "#d9a58b",
-"label": 0,
-"description": "Outer skin of the reference specimen, cropped to the head. It is not the user's face.",
-"source": "BodyParts3D 4.0 · FMA7163 · elements FJ2810",
-"centroid": [
--0.85,
--13.91,
-7.69
-],
-"min": [
--79.99,
--141.03,
--124.69
-],
-"max": [
-78.64,
-101.36,
-105.25
-],
-"voxels": 0
-}
-],
-"originRAS": [
-0.0,
-100.0,
-1540.0
-],
-"faceFit": {
-"matrix": [
-0.0959349,
-0.0010447,
--0.0009655,
-0.0,
--0.0010681,
-0.0959107,
--0.0023527,
-0.0,
-0.0009396,
-0.0023631,
-0.0959118,
-0.0,
--0.0421542,
-3.1115678,
--2.0405279,
-1.0
-],
-"rmsCm": 1.516,
-"note": "Column-major similarity transform: model mm -> MediaPipe canonical face cm. Approximate, population-average."
-}
+ "structures": [
+  {
+   "id": "frontal",
+   "name": "Frontal bone",
+   "latin": "Os frontale",
+   "group": "bone",
+   "side": "midline",
+   "parent": "Neurocranium",
+   "color": "#e69f00",
+   "label": 1,
+   "description": "Forms the forehead, the roofs of the orbits and the floor of the anterior cranial fossa. It meets the parietal bones at the coronal suture.",
+   "source": "BodyParts3D 4.0 · FMA52734 · elements FJ3200",
+   "centroid": [
+    0.05,
+    24.7,
+    37.06
+   ],
+   "min": [
+    -63.3,
+    -19.11,
+    6.64
+   ],
+   "max": [
+    61.99,
+    89.94,
+    77.38
+   ],
+   "voxels": 95378
+  },
+  {
+   "id": "parietal_l",
+   "name": "Left parietal bone",
+   "latin": "Os parietale",
+   "group": "bone",
+   "side": "left",
+   "parent": "Neurocranium",
+   "color": "#56b4e9",
+   "label": 2,
+   "description": "Paired plates forming much of the roof and sides of the cranial vault. The two meet at the sagittal suture.",
+   "source": "BodyParts3D 4.0 · FMA52789 · elements FJ3274",
+   "centroid": [
+    23.89,
+    52.86,
+    -49.34
+   ],
+   "min": [
+    -7.87,
+    -22.2,
+    -114.95
+   ],
+   "max": [
+    74.86,
+    96.27,
+    31.69
+   ],
+   "voxels": 79546
+  },
+  {
+   "id": "parietal_r",
+   "name": "Right parietal bone",
+   "latin": "Os parietale",
+   "group": "bone",
+   "side": "right",
+   "parent": "Neurocranium",
+   "color": "#3d8fc4",
+   "label": 3,
+   "description": "Paired plates forming much of the roof and sides of the cranial vault. The two meet at the sagittal suture.",
+   "source": "BodyParts3D 4.0 · FMA52788 · elements FJ3380",
+   "centroid": [
+    -27.8,
+    51.23,
+    -48.35
+   ],
+   "min": [
+    -76.19,
+    -22.12,
+    -114.83
+   ],
+   "max": [
+    5,
+    96.27,
+    27.89
+   ],
+   "voxels": 78072
+  },
+  {
+   "id": "temporal_l",
+   "name": "Left temporal bone",
+   "latin": "Os temporale",
+   "group": "bone",
+   "side": "left",
+   "parent": "Neurocranium",
+   "color": "#009e73",
+   "label": 4,
+   "description": "Forms the lower lateral skull and part of the cranial base. It houses the middle and inner ear and carries the mandibular fossa of the jaw joint.",
+   "source": "BodyParts3D 4.0 · FMA52739 · elements FJ3281",
+   "centroid": [
+    46.6,
+    -30.13,
+    -16.61
+   ],
+   "min": [
+    11.62,
+    -64.52,
+    -64.93
+   ],
+   "max": [
+    72.59,
+    11.46,
+    33.57
+   ],
+   "voxels": 37081
+  },
+  {
+   "id": "temporal_r",
+   "name": "Right temporal bone",
+   "latin": "Os temporale",
+   "group": "bone",
+   "side": "right",
+   "parent": "Neurocranium",
+   "color": "#00805d",
+   "label": 5,
+   "description": "Forms the lower lateral skull and part of the cranial base. It houses the middle and inner ear and carries the mandibular fossa of the jaw joint.",
+   "source": "BodyParts3D 4.0 · FMA52738 · elements FJ3386",
+   "centroid": [
+    -48.31,
+    -29.86,
+    -16.82
+   ],
+   "min": [
+    -73.99,
+    -64.43,
+    -64.99
+   ],
+   "max": [
+    -12.7,
+    11.53,
+    33.74
+   ],
+   "voxels": 37250
+  },
+  {
+   "id": "occipital",
+   "name": "Occipital bone",
+   "latin": "Os occipitale",
+   "group": "bone",
+   "side": "midline",
+   "parent": "Neurocranium",
+   "color": "#cc79a7",
+   "label": 6,
+   "description": "Forms the back and base of the skull. The foramen magnum within it transmits the junction of brainstem and spinal cord.",
+   "source": "BodyParts3D 4.0 · FMA52735 · elements FJ3309",
+   "centroid": [
+    0.43,
+    -14.36,
+    -75.73
+   ],
+   "min": [
+    -61.96,
+    -62.23,
+    -118
+   ],
+   "max": [
+    60.71,
+    44.51,
+    0.96
+   ],
+   "voxels": 85182
+  },
+  {
+   "id": "sphenoid",
+   "name": "Sphenoid bone",
+   "latin": "Os sphenoidale",
+   "group": "bone",
+   "side": "midline",
+   "parent": "Neurocranium",
+   "color": "#d55e00",
+   "label": 7,
+   "description": "A central, butterfly-shaped bone of the cranial base that articulates with many other cranial bones. The sella turcica holds the pituitary gland.",
+   "source": "BodyParts3D 4.0 · FMA52736 · elements FJ3394",
+   "centroid": [
+    -0.56,
+    -23.59,
+    16.71
+   ],
+   "min": [
+    -56.32,
+    -61.09,
+    -9.59
+   ],
+   "max": [
+    55.03,
+    8.46,
+    45.02
+   ],
+   "voxels": 47156
+  },
+  {
+   "id": "ethmoid",
+   "name": "Ethmoid bone",
+   "latin": "Os ethmoidale",
+   "group": "bone",
+   "side": "midline",
+   "parent": "Neurocranium",
+   "color": "#f0e442",
+   "label": 8,
+   "description": "A delicate bone between the orbits contributing to the nasal cavity and septum. Its cribriform plate transmits olfactory nerve fibres.",
+   "source": "BodyParts3D 4.0 · FMA52740 · elements FJ3199",
+   "centroid": [
+    -0.8,
+    -27.42,
+    42.51
+   ],
+   "min": [
+    -21.51,
+    -42.72,
+    19.82
+   ],
+   "max": [
+    20.2,
+    -7.66,
+    67.2
+   ],
+   "voxels": 16280
+  },
+  {
+   "id": "nasal_l",
+   "name": "Left nasal bone",
+   "latin": "Os nasale",
+   "group": "bone",
+   "side": "left",
+   "parent": "Viscerocranium",
+   "color": "#a6cee3",
+   "label": 9,
+   "description": "Small paired bones forming the bridge of the nose.",
+   "source": "BodyParts3D 4.0 · FMA53648 · elements FJ3272",
+   "centroid": [
+    1.21,
+    -20.56,
+    78
+   ],
+   "min": [
+    -2.52,
+    -38.15,
+    69.29
+   ],
+   "max": [
+    7.2,
+    -6.51,
+    89.47
+   ],
+   "voxels": 861
+  },
+  {
+   "id": "nasal_r",
+   "name": "Right nasal bone",
+   "latin": "Os nasale",
+   "group": "bone",
+   "side": "right",
+   "parent": "Viscerocranium",
+   "color": "#86aec3",
+   "label": 10,
+   "description": "Small paired bones forming the bridge of the nose.",
+   "source": "BodyParts3D 4.0 · FMA53647 · elements FJ3378",
+   "centroid": [
+    -4.25,
+    -21.8,
+    78.8
+   ],
+   "min": [
+    -9.15,
+    -38.83,
+    69.59
+   ],
+   "max": [
+    -0.74,
+    -6.81,
+    90.83
+   ],
+   "voxels": 752
+  },
+  {
+   "id": "lacrimal_l",
+   "name": "Left lacrimal bone",
+   "latin": "Os lacrimale",
+   "group": "bone",
+   "side": "left",
+   "parent": "Viscerocranium",
+   "color": "#b2df8a",
+   "label": 11,
+   "description": "A very thin bone in the medial wall of the orbit, related to the drainage pathway for tears.",
+   "source": "BodyParts3D 4.0 · FMA53646 · elements FJ3265",
+   "centroid": [
+    11.48,
+    -29.34,
+    57.31
+   ],
+   "min": [
+    7.32,
+    -42.13,
+    50.76
+   ],
+   "max": [
+    17.93,
+    -13.12,
+    64.73
+   ],
+   "voxels": 1090
+  },
+  {
+   "id": "lacrimal_r",
+   "name": "Right lacrimal bone",
+   "latin": "Os lacrimale",
+   "group": "bone",
+   "side": "right",
+   "parent": "Viscerocranium",
+   "color": "#92bf6a",
+   "label": 12,
+   "description": "A very thin bone in the medial wall of the orbit, related to the drainage pathway for tears.",
+   "source": "BodyParts3D 4.0 · FMA53645 · elements FJ3371",
+   "centroid": [
+    -11.56,
+    -25.57,
+    58.3
+   ],
+   "min": [
+    -18.04,
+    -38.12,
+    50.95
+   ],
+   "max": [
+    -7.49,
+    -12.65,
+    65.51
+   ],
+   "voxels": 993
+  },
+  {
+   "id": "zygomatic_l",
+   "name": "Left zygomatic bone",
+   "latin": "Os zygomaticum",
+   "group": "bone",
+   "side": "left",
+   "parent": "Viscerocranium",
+   "color": "#fb9a99",
+   "label": 13,
+   "description": "The cheekbone. It forms part of the lateral wall and floor of the orbit and joins the zygomatic arch.",
+   "source": "BodyParts3D 4.0 · FMA52893 · elements FJ3287",
+   "centroid": [
+    45.91,
+    -34.2,
+    43.23
+   ],
+   "min": [
+    31.89,
+    -59.38,
+    21.74
+   ],
+   "max": [
+    63.24,
+    -3.26,
+    61.43
+   ],
+   "voxels": 5700
+  },
+  {
+   "id": "zygomatic_r",
+   "name": "Right zygomatic bone",
+   "latin": "Os zygomaticum",
+   "group": "bone",
+   "side": "right",
+   "parent": "Viscerocranium",
+   "color": "#db7a79",
+   "label": 14,
+   "description": "The cheekbone. It forms part of the lateral wall and floor of the orbit and joins the zygomatic arch.",
+   "source": "BodyParts3D 4.0 · FMA52892 · elements FJ3392",
+   "centroid": [
+    -46.69,
+    -36.15,
+    44.12
+   ],
+   "min": [
+    -64.58,
+    -59.36,
+    21.77
+   ],
+   "max": [
+    -33.23,
+    -3.36,
+    61.45
+   ],
+   "voxels": 5771
+  },
+  {
+   "id": "maxilla_l",
+   "name": "Left maxilla",
+   "latin": "Maxilla",
+   "group": "bone",
+   "side": "left",
+   "parent": "Viscerocranium",
+   "color": "#cab2d6",
+   "label": 15,
+   "description": "Forms the upper jaw, much of the hard palate, part of the orbital floor and the sides of the nasal opening.",
+   "source": "BodyParts3D 4.0 · FMA53650 · elements FJ3269",
+   "centroid": [
+    17.52,
+    -55.88,
+    54.96
+   ],
+   "min": [
+    -3.07,
+    -76.01,
+    26.81
+   ],
+   "max": [
+    45.8,
+    -6.71,
+    82.88
+   ],
+   "voxels": 24721
+  },
+  {
+   "id": "maxilla_r",
+   "name": "Right maxilla",
+   "latin": "Maxilla",
+   "group": "bone",
+   "side": "right",
+   "parent": "Viscerocranium",
+   "color": "#aa92b6",
+   "label": 16,
+   "description": "Forms the upper jaw, much of the hard palate, part of the orbital floor and the sides of the nasal opening.",
+   "source": "BodyParts3D 4.0 · FMA53649 · elements FJ3375",
+   "centroid": [
+    -19.45,
+    -55.37,
+    54.91
+   ],
+   "min": [
+    -47.61,
+    -76.01,
+    29.37
+   ],
+   "max": [
+    -0.25,
+    -6.65,
+    84.03
+   ],
+   "voxels": 23236
+  },
+  {
+   "id": "palatine_l",
+   "name": "Left palatine bone",
+   "latin": "Os palatinum",
+   "group": "bone",
+   "side": "left",
+   "parent": "Viscerocranium",
+   "color": "#fdbf6f",
+   "label": 17,
+   "description": "An L-shaped bone contributing to the back of the hard palate, the nasal cavity and the orbit.",
+   "source": "BodyParts3D 4.0 · FMA53656 · elements FJ3273",
+   "centroid": [
+    12.77,
+    -48.32,
+    29.53
+   ],
+   "min": [
+    -1.54,
+    -69.84,
+    3.32
+   ],
+   "max": [
+    27.46,
+    -26.6,
+    49.96
+   ],
+   "voxels": 4509
+  },
+  {
+   "id": "palatine_r",
+   "name": "Right palatine bone",
+   "latin": "Os palatinum",
+   "group": "bone",
+   "side": "right",
+   "parent": "Viscerocranium",
+   "color": "#dd9f4f",
+   "label": 18,
+   "description": "An L-shaped bone contributing to the back of the hard palate, the nasal cavity and the orbit.",
+   "source": "BodyParts3D 4.0 · FMA53655 · elements FJ3379",
+   "centroid": [
+    -14.15,
+    -48.7,
+    30.04
+   ],
+   "min": [
+    -28.81,
+    -69.55,
+    3.31
+   ],
+   "max": [
+    0.15,
+    -26.66,
+    49.91
+   ],
+   "voxels": 4326
+  },
+  {
+   "id": "concha_l",
+   "name": "Left inferior nasal concha",
+   "latin": "Concha nasalis inferior",
+   "group": "bone",
+   "side": "left",
+   "parent": "Viscerocranium",
+   "color": "#7fcdbb",
+   "label": 19,
+   "description": "A scroll of bone on the lateral wall of the nasal cavity that increases the mucosal surface area for conditioning inhaled air.",
+   "source": "BodyParts3D 4.0 · FMA54738 · elements FJ3263",
+   "centroid": [
+    10.46,
+    -49.76,
+    55.44
+   ],
+   "min": [
+    4.59,
+    -57.34,
+    33.95
+   ],
+   "max": [
+    15.94,
+    -41.95,
+    69.48
+   ],
+   "voxels": 1022
+  },
+  {
+   "id": "concha_r",
+   "name": "Right inferior nasal concha",
+   "latin": "Concha nasalis inferior",
+   "group": "bone",
+   "side": "right",
+   "parent": "Viscerocranium",
+   "color": "#5fad9b",
+   "label": 20,
+   "description": "A scroll of bone on the lateral wall of the nasal cavity that increases the mucosal surface area for conditioning inhaled air.",
+   "source": "BodyParts3D 4.0 · FMA54737 · elements FJ3369",
+   "centroid": [
+    -11.89,
+    -51.77,
+    49.35
+   ],
+   "min": [
+    -16.53,
+    -61.48,
+    29.96
+   ],
+   "max": [
+    -6.69,
+    -41.52,
+    66.33
+   ],
+   "voxels": 949
+  },
+  {
+   "id": "vomer",
+   "name": "Vomer",
+   "latin": "Vomer",
+   "group": "bone",
+   "side": "midline",
+   "parent": "Viscerocranium",
+   "color": "#8da0cb",
+   "label": 21,
+   "description": "A thin midline bone forming the lower back part of the nasal septum.",
+   "source": "BodyParts3D 4.0 · FMA9710 · elements FJ3395",
+   "centroid": [
+    -0.66,
+    -44.38,
+    33.97
+   ],
+   "min": [
+    -6.11,
+    -65.41,
+    10.75
+   ],
+   "max": [
+    4.81,
+    -21.89,
+    65.81
+   ],
+   "voxels": 2526
+  },
+  {
+   "id": "mandible",
+   "name": "Mandible",
+   "latin": "Mandibula",
+   "group": "mandible",
+   "side": "midline",
+   "parent": "Viscerocranium",
+   "color": "#e78ac3",
+   "label": 22,
+   "description": "The lower jaw. It carries the lower teeth and articulates with the temporal bones at the temporomandibular joints.",
+   "source": "BodyParts3D 4.0 · FMA52748 · elements FJ3289",
+   "centroid": [
+    -0.64,
+    -78.91,
+    33.23
+   ],
+   "min": [
+    -53.85,
+    -118.37,
+    -10.15
+   ],
+   "max": [
+    52.55,
+    -33.9,
+    73.83
+   ],
+   "voxels": 52672
+  },
+  {
+   "id": "teeth_upper",
+   "name": "Upper teeth",
+   "latin": "Dentes superiores",
+   "group": "teeth",
+   "side": "midline",
+   "parent": "Dentition",
+   "color": "#f7f3e8",
+   "label": 23,
+   "description": "Teeth of the maxillary dental arch, as modelled in the source specimen.",
+   "source": "BodyParts3D 4.0 · FMA12516 · elements FJ1261, FJ1262, FJ1263, FJ1264, FJ1265, FJ1266…",
+   "centroid": [
+    -0.65,
+    -71.92,
+    59.76
+   ],
+   "min": [
+    -31.19,
+    -88.33,
+    34.81
+   ],
+   "max": [
+    29.89,
+    -55.48,
+    83.35
+   ],
+   "voxels": 12134
+  },
+  {
+   "id": "teeth_lower",
+   "name": "Lower teeth",
+   "latin": "Dentes inferiores",
+   "group": "teeth",
+   "side": "midline",
+   "parent": "Dentition",
+   "color": "#efe9da",
+   "label": 24,
+   "description": "Teeth of the mandibular dental arch, as modelled in the source specimen.",
+   "source": "BodyParts3D 4.0 · FMA12516 · elements FJ1254, FJ1255, FJ1256, FJ1257, FJ1258, FJ1259…",
+   "centroid": [
+    -0.64,
+    -92.3,
+    55.08
+   ],
+   "min": [
+    -33.45,
+    -112.85,
+    26.34
+   ],
+   "max": [
+    32.16,
+    -76.83,
+    78.5
+   ],
+   "voxels": 10276
+  },
+  {
+   "id": "lobe_frontal_l",
+   "name": "Left frontal lobe",
+   "latin": "Lobus frontalis",
+   "group": "cortex",
+   "side": "left",
+   "parent": "Cerebral hemisphere",
+   "color": "#4477aa",
+   "label": 25,
+   "description": "Lies anterior to the central sulcus. It contributes, with wider brain networks, to voluntary movement, planning, language production and behavioural regulation.",
+   "source": "BodyParts3D 4.0 · FMA72970 · elements FJ1744, FJ1787, FJ1800, FJ1833",
+   "centroid": [
+    25.96,
+    51.7,
+    7.42
+   ],
+   "min": [
+    0.19,
+    6.9,
+    -60.73
+   ],
+   "max": [
+    62.89,
+    90.46,
+    69.68
+   ],
+   "voxels": 106647
+  },
+  {
+   "id": "lobe_frontal_r",
+   "name": "Right frontal lobe",
+   "latin": "Lobus frontalis",
+   "group": "cortex",
+   "side": "right",
+   "parent": "Cerebral hemisphere",
+   "color": "#5d90c4",
+   "label": 26,
+   "description": "Lies anterior to the central sulcus. It contributes, with wider brain networks, to voluntary movement, planning, language production and behavioural regulation.",
+   "source": "BodyParts3D 4.0 · FMA72969 · elements FJ1745, FJ1788, FJ1801, FJ1834",
+   "centroid": [
+    -26.93,
+    51.87,
+    6.57
+   ],
+   "min": [
+    -64.15,
+    6.48,
+    -60.65
+   ],
+   "max": [
+    -1.55,
+    90.42,
+    69.67
+   ],
+   "voxels": 106708
+  },
+  {
+   "id": "lobe_parietal_l",
+   "name": "Left parietal lobe",
+   "latin": "Lobus parietalis",
+   "group": "cortex",
+   "side": "left",
+   "parent": "Cerebral hemisphere",
+   "color": "#ee6677",
+   "label": 27,
+   "description": "Lies behind the central sulcus. It takes part in processing body sensation and in integrating information used for attention and spatial behaviour.",
+   "source": "BodyParts3D 4.0 · FMA72974 · elements FJ1732, FJ1797, FJ1835, FJ1841",
+   "centroid": [
+    31.58,
+    42.35,
+    -64.48
+   ],
+   "min": [
+    0.18,
+    -0.71,
+    -106.3
+   ],
+   "max": [
+    68.79,
+    83.68,
+    -12.08
+   ],
+   "voxels": 94939
+  },
+  {
+   "id": "lobe_parietal_r",
+   "name": "Right parietal lobe",
+   "latin": "Lobus parietalis",
+   "group": "cortex",
+   "side": "right",
+   "parent": "Cerebral hemisphere",
+   "color": "#f4828f",
+   "label": 28,
+   "description": "Lies behind the central sulcus. It takes part in processing body sensation and in integrating information used for attention and spatial behaviour.",
+   "source": "BodyParts3D 4.0 · FMA72973 · elements FJ1733, FJ1798, FJ1836, FJ1842",
+   "centroid": [
+    -32.41,
+    42.18,
+    -64.49
+   ],
+   "min": [
+    -69.71,
+    -0.61,
+    -106.46
+   ],
+   "max": [
+    -1.45,
+    83.69,
+    -12.23
+   ],
+   "voxels": 95131
+  },
+  {
+   "id": "lobe_temporal_l",
+   "name": "Left temporal lobe",
+   "latin": "Lobus temporalis",
+   "group": "cortex",
+   "side": "left",
+   "parent": "Cerebral hemisphere",
+   "color": "#228833",
+   "label": 29,
+   "description": "Lies below the lateral sulcus. Its areas participate in hearing, language comprehension, object recognition and, with deeper structures, memory.",
+   "source": "BodyParts3D 4.0 · FMA72972 · elements FJ1746, FJ1783, FJ1785, FJ1789",
+   "centroid": [
+    40.15,
+    -6.87,
+    -25.75
+   ],
+   "min": [
+    8.93,
+    -26.5,
+    -86.01
+   ],
+   "max": [
+    68.89,
+    15.85,
+    24.95
+   ],
+   "voxels": 50156
+  },
+  {
+   "id": "lobe_temporal_r",
+   "name": "Right temporal lobe",
+   "latin": "Lobus temporalis",
+   "group": "cortex",
+   "side": "right",
+   "parent": "Cerebral hemisphere",
+   "color": "#3aa24c",
+   "label": 30,
+   "description": "Lies below the lateral sulcus. Its areas participate in hearing, language comprehension, object recognition and, with deeper structures, memory.",
+   "source": "BodyParts3D 4.0 · FMA72971 · elements FJ1747, FJ1784, FJ1786, FJ1790",
+   "centroid": [
+    -40.65,
+    -7.17,
+    -24.99
+   ],
+   "min": [
+    -69.94,
+    -26.45,
+    -85.71
+   ],
+   "max": [
+    -10.18,
+    15.7,
+    24.95
+   ],
+   "voxels": 49963
+  },
+  {
+   "id": "lobe_occipital_l",
+   "name": "Left occipital lobe",
+   "latin": "Lobus occipitalis",
+   "group": "cortex",
+   "side": "left",
+   "parent": "Cerebral hemisphere",
+   "color": "#ccbb44",
+   "label": 31,
+   "description": "The most posterior lobe. It contains the primary visual cortex and many further visual processing areas.",
+   "source": "BodyParts3D 4.0 · FMA72976 · elements FJ1791",
+   "centroid": [
+    17.44,
+    0.62,
+    -84.53
+   ],
+   "min": [
+    0.11,
+    -22.22,
+    -110.33
+   ],
+   "max": [
+    43.53,
+    31.53,
+    -47.07
+   ],
+   "voxels": 36928
+  },
+  {
+   "id": "lobe_occipital_r",
+   "name": "Right occipital lobe",
+   "latin": "Lobus occipitalis",
+   "group": "cortex",
+   "side": "right",
+   "parent": "Cerebral hemisphere",
+   "color": "#ddce62",
+   "label": 32,
+   "description": "The most posterior lobe. It contains the primary visual cortex and many further visual processing areas.",
+   "source": "BodyParts3D 4.0 · FMA72975 · elements FJ1792",
+   "centroid": [
+    -19.9,
+    0.32,
+    -84.51
+   ],
+   "min": [
+    -44.82,
+    -22.26,
+    -110.26
+   ],
+   "max": [
+    -1.56,
+    31.56,
+    -47.05
+   ],
+   "voxels": 36603
+  },
+  {
+   "id": "insula_l",
+   "name": "Left insula",
+   "latin": "Insula",
+   "group": "cortex",
+   "side": "left",
+   "parent": "Cerebral hemisphere",
+   "color": "#aa3377",
+   "label": 33,
+   "description": "Cortex buried deep in the lateral sulcus. It is involved in networks for internal body sensation, taste and salience.",
+   "source": "BodyParts3D 4.0 · FMA72978 · elements FJ1748",
+   "centroid": [
+    36.14,
+    24.42,
+    -0.99
+   ],
+   "min": [
+    25.02,
+    5.53,
+    -29.36
+   ],
+   "max": [
+    44.28,
+    40.1,
+    22.27
+   ],
+   "voxels": 11222
+  },
+  {
+   "id": "limbic_l",
+   "name": "Left cingulate and limbic cortex",
+   "latin": "Gyrus cinguli",
+   "group": "cortex",
+   "side": "left",
+   "parent": "Cerebral hemisphere",
+   "color": "#66ccee",
+   "label": 34,
+   "description": "Medial cortex arching around the corpus callosum, participating in networks related to attention, emotion and memory.",
+   "source": "BodyParts3D 4.0 · FMA72981 · elements FJ1739",
+   "centroid": [
+    8.52,
+    30.4,
+    -19.71
+   ],
+   "min": [
+    0.04,
+    -9.42,
+    -69.27
+   ],
+   "max": [
+    28.33,
+    57.23,
+    42.07
+   ],
+   "voxels": 15214
+  },
+  {
+   "id": "insula_r",
+   "name": "Right insula",
+   "latin": "Insula",
+   "group": "cortex",
+   "side": "right",
+   "parent": "Cerebral hemisphere",
+   "color": "#c04c90",
+   "label": 35,
+   "description": "Cortex buried deep in the lateral sulcus. It is involved in networks for internal body sensation, taste and salience.",
+   "source": "BodyParts3D 4.0 · FMA72977 · elements FJ1749",
+   "centroid": [
+    -37.34,
+    24.01,
+    -0.84
+   ],
+   "min": [
+    -45.59,
+    5.58,
+    -29.32
+   ],
+   "max": [
+    -26.34,
+    40.06,
+    22.42
+   ],
+   "voxels": 11227
+  },
+  {
+   "id": "limbic_r",
+   "name": "Right cingulate and limbic cortex",
+   "latin": "Gyrus cinguli",
+   "group": "cortex",
+   "side": "right",
+   "parent": "Cerebral hemisphere",
+   "color": "#86dcf6",
+   "label": 36,
+   "description": "Medial cortex arching around the corpus callosum, participating in networks related to attention, emotion and memory.",
+   "source": "BodyParts3D 4.0 · FMA72980 · elements FJ1740",
+   "centroid": [
+    -9.44,
+    31.06,
+    -15.69
+   ],
+   "min": [
+    -29.62,
+    -9.39,
+    -69.17
+   ],
+   "max": [
+    -1.45,
+    57.22,
+    42.11
+   ],
+   "voxels": 15453
+  },
+  {
+   "id": "cerebellum_l",
+   "name": "Left cerebellar hemisphere",
+   "latin": "Cerebellum",
+   "group": "cerebellum",
+   "side": "left",
+   "parent": "Cerebellum",
+   "color": "#e8833a",
+   "label": 37,
+   "description": "The cerebellum helps coordinate and calibrate movement and balance, and also participates in some cognitive functions.",
+   "source": "BodyParts3D 4.0 · FMA67944 · elements FJ1781",
+   "centroid": [
+    14.76,
+    -27.84,
+    -55.79
+   ],
+   "min": [
+    -0.65,
+    -52.74,
+    -87.83
+   ],
+   "max": [
+    52.61,
+    0.51,
+    -31.55
+   ],
+   "voxels": 58867
+  },
+  {
+   "id": "cerebellum_r",
+   "name": "Right cerebellar hemisphere",
+   "latin": "Cerebellum",
+   "group": "cerebellum",
+   "side": "right",
+   "parent": "Cerebellum",
+   "color": "#f09a57",
+   "label": 38,
+   "description": "The cerebellum helps coordinate and calibrate movement and balance, and also participates in some cognitive functions.",
+   "source": "BodyParts3D 4.0 · FMA67944 · elements FJ1830",
+   "centroid": [
+    -16.19,
+    -28.08,
+    -55.87
+   ],
+   "min": [
+    -53.93,
+    -52.76,
+    -87.82
+   ],
+   "max": [
+    -0.65,
+    0.5,
+    -31.53
+   ],
+   "voxels": 59190
+  },
+  {
+   "id": "midbrain",
+   "name": "Midbrain",
+   "latin": "Mesencephalon",
+   "group": "brainstem",
+   "side": "midline",
+   "parent": "Brainstem",
+   "color": "#b07aa1",
+   "label": 39,
+   "description": "The uppermost part of the brainstem. It includes pathways and nuclei involved in eye movement, visual and auditory reflexes and motor control.",
+   "source": "BodyParts3D 4.0 · FMA61993 · elements FJ1738, FJ1762, FJ1770, FJ1779, FJ1810, FJ1817…",
+   "centroid": [
+    -0.69,
+    -2.41,
+    -22.02
+   ],
+   "min": [
+    -15.32,
+    -11.51,
+    -33.42
+   ],
+   "max": [
+    14.01,
+    6.36,
+    -4.05
+   ],
+   "voxels": 7726
+  },
+  {
+   "id": "pons",
+   "name": "Pons",
+   "latin": "Pons",
+   "group": "brainstem",
+   "side": "midline",
+   "parent": "Brainstem",
+   "color": "#9c5f8f",
+   "label": 40,
+   "description": "The bulging middle part of the brainstem, linking with the cerebellum and containing several cranial nerve nuclei.",
+   "source": "BodyParts3D 4.0 · FMA67943 · elements FJ1775, FJ1822",
+   "centroid": [
+    -0.49,
+    -24.49,
+    -20.59
+   ],
+   "min": [
+    -21.75,
+    -37.93,
+    -37.42
+   ],
+   "max": [
+    20.45,
+    -9.31,
+    -3.01
+   ],
+   "voxels": 22046
+  },
+  {
+   "id": "medulla",
+   "name": "Medulla oblongata",
+   "latin": "Medulla oblongata",
+   "group": "brainstem",
+   "side": "midline",
+   "parent": "Brainstem",
+   "color": "#86487a",
+   "label": 41,
+   "description": "The lowest part of the brainstem, continuous with the spinal cord. It contains centres important for breathing and circulation.",
+   "source": "BodyParts3D 4.0 · FMA62004 · elements FJ1769, FJ1831",
+   "centroid": [
+    -0.44,
+    -46.58,
+    -30.84
+   ],
+   "min": [
+    -14.02,
+    -75.5,
+    -48.76
+   ],
+   "max": [
+    12.71,
+    -34.22,
+    -15.56
+   ],
+   "voxels": 10552
+  },
+  {
+   "id": "white_l",
+   "name": "Left cerebral white matter",
+   "latin": "Substantia alba",
+   "group": "white",
+   "side": "left",
+   "parent": "Cerebral hemisphere",
+   "color": "#e8e2d0",
+   "label": 42,
+   "description": "Myelinated nerve fibres connecting cortical areas with one another and with deeper structures. Includes the internal capsule.",
+   "source": "BodyParts3D 4.0 · FMA260794 · elements FJ1750, FJ1758",
+   "centroid": [
+    24.89,
+    26.29,
+    -25.72
+   ],
+   "min": [
+    2.97,
+    -18.09,
+    -100.68
+   ],
+   "max": [
+    62.46,
+    82.94,
+    62.42
+   ],
+   "voxels": 182255
+  },
+  {
+   "id": "white_r",
+   "name": "Right cerebral white matter",
+   "latin": "Substantia alba",
+   "group": "white",
+   "side": "right",
+   "parent": "Cerebral hemisphere",
+   "color": "#ddd7c5",
+   "label": 43,
+   "description": "Myelinated nerve fibres connecting cortical areas with one another and with deeper structures. Includes the internal capsule.",
+   "source": "BodyParts3D 4.0 · FMA260791 · elements FJ1751, FJ1806",
+   "centroid": [
+    -26.19,
+    26.35,
+    -25.85
+   ],
+   "min": [
+    -63.79,
+    -18.08,
+    -100.63
+   ],
+   "max": [
+    -4.45,
+    83,
+    62.54
+   ],
+   "voxels": 182114
+  },
+  {
+   "id": "callosum",
+   "name": "Corpus callosum",
+   "latin": "Corpus callosum",
+   "group": "deep",
+   "side": "midline",
+   "parent": "White matter",
+   "color": "#ffd166",
+   "label": 44,
+   "description": "The largest commissure: a broad band of fibres connecting the two cerebral hemispheres.",
+   "source": "BodyParts3D 4.0 · FMA86464 · elements FJ1742",
+   "centroid": [
+    -0.63,
+    26.94,
+    -14.17
+   ],
+   "min": [
+    -26.56,
+    4.41,
+    -60.57
+   ],
+   "max": [
+    25.24,
+    43.26,
+    31.06
+   ],
+   "voxels": 25538
+  },
+  {
+   "id": "thalamus_l",
+   "name": "Left thalamus",
+   "latin": "Thalamus",
+   "group": "deep",
+   "side": "left",
+   "parent": "Diencephalon",
+   "color": "#06d6a0",
+   "label": 45,
+   "description": "A nuclear mass that relays and integrates information travelling to and from the cerebral cortex.",
+   "source": "BodyParts3D 4.0 · FMA258716 · elements FJ1782",
+   "centroid": [
+    11.96,
+    13.52,
+    -21.9
+   ],
+   "min": [
+    -0.09,
+    2.07,
+    -38.19
+   ],
+   "max": [
+    23.37,
+    25.75,
+    -1.6
+   ],
+   "voxels": 8744
+  },
+  {
+   "id": "thalamus_r",
+   "name": "Right thalamus",
+   "latin": "Thalamus",
+   "group": "deep",
+   "side": "right",
+   "parent": "Diencephalon",
+   "color": "#2ce6b4",
+   "label": 46,
+   "description": "A nuclear mass that relays and integrates information travelling to and from the cerebral cortex.",
+   "source": "BodyParts3D 4.0 · FMA258714 · elements FJ1827",
+   "centroid": [
+    -12.94,
+    13.3,
+    -21.7
+   ],
+   "min": [
+    -24.61,
+    2.13,
+    -38.13
+   ],
+   "max": [
+    -1.25,
+    25.72,
+    -1.63
+   ],
+   "voxels": 8634
+  },
+  {
+   "id": "hippocampus_l",
+   "name": "Left hippocampus",
+   "latin": "Hippocampus",
+   "group": "deep",
+   "side": "left",
+   "parent": "Medial temporal lobe",
+   "color": "#ff5d8f",
+   "label": 47,
+   "description": "A curved structure in the medial temporal lobe that is important, within wider memory networks, for forming new episodic memories.",
+   "source": "BodyParts3D 4.0 · FMA72714 · elements FJ1759",
+   "centroid": [
+    26.71,
+    -1.74,
+    -20.51
+   ],
+   "min": [
+    16.64,
+    -10.75,
+    -40.55
+   ],
+   "max": [
+    36.6,
+    11.24,
+    2.34
+   ],
+   "voxels": 2172
+  },
+  {
+   "id": "hippocampus_r",
+   "name": "Right hippocampus",
+   "latin": "Hippocampus",
+   "group": "deep",
+   "side": "right",
+   "parent": "Medial temporal lobe",
+   "color": "#ff7aa5",
+   "label": 48,
+   "description": "A curved structure in the medial temporal lobe that is important, within wider memory networks, for forming new episodic memories.",
+   "source": "BodyParts3D 4.0 · FMA72713 · elements FJ1807",
+   "centroid": [
+    -27.99,
+    -1.96,
+    -19.81
+   ],
+   "min": [
+    -37.91,
+    -10.73,
+    -40.48
+   ],
+   "max": [
+    -17.91,
+    11.24,
+    2.37
+   ],
+   "voxels": 2158
+  },
+  {
+   "id": "amygdala_l",
+   "name": "Left amygdala",
+   "latin": "Corpus amygdaloideum",
+   "group": "deep",
+   "side": "left",
+   "parent": "Medial temporal lobe",
+   "color": "#f94144",
+   "label": 49,
+   "description": "A group of nuclei involved in networks that evaluate emotionally significant stimuli.",
+   "source": "BodyParts3D 4.0 · FMA72833 · elements FJ1753",
+   "centroid": [
+    25.25,
+    -1.53,
+    -0.39
+   ],
+   "min": [
+    16.25,
+    -8.01,
+    -10.75
+   ],
+   "max": [
+    33.39,
+    4.79,
+    7.59
+   ],
+   "voxels": 1520
+  },
+  {
+   "id": "amygdala_r",
+   "name": "Right amygdala",
+   "latin": "Corpus amygdaloideum",
+   "group": "deep",
+   "side": "right",
+   "parent": "Medial temporal lobe",
+   "color": "#fb6063",
+   "label": 50,
+   "description": "A group of nuclei involved in networks that evaluate emotionally significant stimuli.",
+   "source": "BodyParts3D 4.0 · FMA72832 · elements FJ1829",
+   "centroid": [
+    -26.96,
+    -1.59,
+    -0.48
+   ],
+   "min": [
+    -34.63,
+    -8.07,
+    -10.87
+   ],
+   "max": [
+    -17.58,
+    4.69,
+    7.51
+   ],
+   "voxels": 1523
+  },
+  {
+   "id": "caudate_l",
+   "name": "Left caudate nucleus",
+   "latin": "Nucleus caudatus",
+   "group": "deep",
+   "side": "left",
+   "parent": "Basal ganglia",
+   "color": "#43aa8b",
+   "label": 51,
+   "description": "A C-shaped part of the basal ganglia, involved in circuits for action selection and learning.",
+   "source": "BodyParts3D 4.0 · FMA72827 · elements FJ1754",
+   "centroid": [
+    17.59,
+    17.44,
+    -6.63
+   ],
+   "min": [
+    1.9,
+    0.26,
+    -39.64
+   ],
+   "max": [
+    33.68,
+    37.32,
+    23.94
+   ],
+   "voxels": 7339
+  },
+  {
+   "id": "caudate_r",
+   "name": "Right caudate nucleus",
+   "latin": "Nucleus caudatus",
+   "group": "deep",
+   "side": "right",
+   "parent": "Basal ganglia",
+   "color": "#5cc0a2",
+   "label": 52,
+   "description": "A C-shaped part of the basal ganglia, involved in circuits for action selection and learning.",
+   "source": "BodyParts3D 4.0 · FMA72826 · elements FJ1802",
+   "centroid": [
+    -18.85,
+    17.37,
+    -6.53
+   ],
+   "min": [
+    -35.01,
+    0.27,
+    -39.63
+   ],
+   "max": [
+    -3.2,
+    37.35,
+    23.93
+   ],
+   "voxels": 7350
+  },
+  {
+   "id": "putamen_l",
+   "name": "Left putamen",
+   "latin": "Putamen",
+   "group": "deep",
+   "side": "left",
+   "parent": "Basal ganglia",
+   "color": "#577590",
+   "label": 53,
+   "description": "Part of the basal ganglia, involved in circuits that regulate movement and habit learning.",
+   "source": "BodyParts3D 4.0 · FMA72829 · elements FJ1776",
+   "centroid": [
+    26.45,
+    16.78,
+    -3.24
+   ],
+   "min": [
+    16.19,
+    5.43,
+    -24.47
+   ],
+   "max": [
+    34.44,
+    31.54,
+    18.37
+   ],
+   "voxels": 5959
+  },
+  {
+   "id": "putamen_r",
+   "name": "Right putamen",
+   "latin": "Putamen",
+   "group": "deep",
+   "side": "right",
+   "parent": "Basal ganglia",
+   "color": "#7090ab",
+   "label": 54,
+   "description": "Part of the basal ganglia, involved in circuits that regulate movement and habit learning.",
+   "source": "BodyParts3D 4.0 · FMA72828 · elements FJ1823",
+   "centroid": [
+    -27.79,
+    16.73,
+    -3.12
+   ],
+   "min": [
+    -35.75,
+    5.43,
+    -24.47
+   ],
+   "max": [
+    -17.47,
+    31.54,
+    18.37
+   ],
+   "voxels": 5954
+  },
+  {
+   "id": "pallidus_l",
+   "name": "Left globus pallidus",
+   "latin": "Globus pallidus",
+   "group": "deep",
+   "side": "left",
+   "parent": "Basal ganglia",
+   "color": "#90be6d",
+   "label": 55,
+   "description": "A basal ganglia structure providing major output from the motor and associative loops.",
+   "source": "BodyParts3D 4.0 · FMA72831 · elements FJ1757",
+   "centroid": [
+    21.94,
+    14.33,
+    -3.64
+   ],
+   "min": [
+    12.28,
+    6.31,
+    -19.78
+   ],
+   "max": [
+    29.02,
+    23.61,
+    9.5
+   ],
+   "voxels": 2526
+  },
+  {
+   "id": "pallidus_r",
+   "name": "Right globus pallidus",
+   "latin": "Globus pallidus",
+   "group": "deep",
+   "side": "right",
+   "parent": "Basal ganglia",
+   "color": "#a5d182",
+   "label": 56,
+   "description": "A basal ganglia structure providing major output from the motor and associative loops.",
+   "source": "BodyParts3D 4.0 · FMA72830 · elements FJ1805",
+   "centroid": [
+    -23.44,
+    14.21,
+    -4.01
+   ],
+   "min": [
+    -30.33,
+    6.31,
+    -19.78
+   ],
+   "max": [
+    -13.59,
+    23.61,
+    9.5
+   ],
+   "voxels": 2535
+  },
+  {
+   "id": "hypothalamus",
+   "name": "Hypothalamus",
+   "latin": "Hypothalamus",
+   "group": "deep",
+   "side": "midline",
+   "parent": "Diencephalon",
+   "color": "#f8961e",
+   "label": 57,
+   "description": "A small region below the thalamus that helps regulate temperature, appetite, sleep and hormone release.",
+   "source": "BodyParts3D 4.0 · FMA62008 · elements FJ1760, FJ1780, FJ1808, FJ1828",
+   "centroid": [
+    -0.67,
+    1.59,
+    0.7
+   ],
+   "min": [
+    -9.25,
+    -7.88,
+    -7.76
+   ],
+   "max": [
+    7.94,
+    12.1,
+    10.18
+   ],
+   "voxels": 1544
+  },
+  {
+   "id": "pituitary",
+   "name": "Pituitary gland",
+   "latin": "Hypophysis",
+   "group": "deep",
+   "side": "midline",
+   "parent": "Diencephalon",
+   "color": "#c77dff",
+   "label": 58,
+   "description": "An endocrine gland seated in the sella turcica of the sphenoid and connected to the hypothalamus.",
+   "source": "BodyParts3D 4.0 · FMA13889 · elements FJ1796",
+   "centroid": [
+    -0.58,
+    -11.78,
+    5.38
+   ],
+   "min": [
+    -6.79,
+    -17.43,
+    1.11
+   ],
+   "max": [
+    5.52,
+    -4.46,
+    10.56
+   ],
+   "voxels": 626
+  },
+  {
+   "id": "ventricle_l",
+   "name": "Left lateral ventricle",
+   "latin": "Ventriculus lateralis",
+   "group": "ventricle",
+   "side": "left",
+   "parent": "Ventricular system",
+   "color": "#00b4d8",
+   "label": 59,
+   "description": "A C-shaped cavity within each cerebral hemisphere, containing cerebrospinal fluid.",
+   "source": "BodyParts3D 4.0 · FMA78450 · elements FJ1767",
+   "centroid": [
+    16.35,
+    15.25,
+    -16.39
+   ],
+   "min": [
+    -0.45,
+    -9.69,
+    -82.39
+   ],
+   "max": [
+    38.1,
+    39.34,
+    26.94
+   ],
+   "voxels": 13209
+  },
+  {
+   "id": "ventricle_r",
+   "name": "Right lateral ventricle",
+   "latin": "Ventriculus lateralis",
+   "group": "ventricle",
+   "side": "right",
+   "parent": "Ventricular system",
+   "color": "#23c4e4",
+   "label": 60,
+   "description": "A C-shaped cavity within each cerebral hemisphere, containing cerebrospinal fluid.",
+   "source": "BodyParts3D 4.0 · FMA78449 · elements FJ1814",
+   "centroid": [
+    -17.9,
+    15,
+    -16.37
+   ],
+   "min": [
+    -39.41,
+    -9.69,
+    -82.39
+   ],
+   "max": [
+    -0.85,
+    39.34,
+    26.94
+   ],
+   "voxels": 13196
+  },
+  {
+   "id": "ventricle3",
+   "name": "Third ventricle",
+   "latin": "Ventriculus tertius",
+   "group": "ventricle",
+   "side": "midline",
+   "parent": "Ventricular system",
+   "color": "#0096c7",
+   "label": 61,
+   "description": "A narrow midline cavity between the two halves of the diencephalon.",
+   "source": "BodyParts3D 4.0 · FMA78454 · elements FJ1730",
+   "centroid": [
+    -0.66,
+    10.68,
+    -12.24
+   ],
+   "min": [
+    -4.56,
+    -2.42,
+    -34.95
+   ],
+   "max": [
+    3.21,
+    20.69,
+    5.16
+   ],
+   "voxels": 2360
+  },
+  {
+   "id": "ventricle4",
+   "name": "Fourth ventricle",
+   "latin": "Ventriculus quartus",
+   "group": "ventricle",
+   "side": "midline",
+   "parent": "Ventricular system",
+   "color": "#0077b6",
+   "label": 62,
+   "description": "A cavity between the brainstem and cerebellum, continuous with the cerebral aqueduct above.",
+   "source": "BodyParts3D 4.0 · FMA78469 · elements FJ1731",
+   "centroid": [
+    -0.76,
+    -33.17,
+    -37.16
+   ],
+   "min": [
+    -14.79,
+    -48.89,
+    -48.68
+   ],
+   "max": [
+    13.48,
+    -11.16,
+    -25.23
+   ],
+   "voxels": 2522
+  },
+  {
+   "id": "skin",
+   "name": "Skin surface (reference specimen)",
+   "latin": "Cutis",
+   "group": "skin",
+   "side": "midline",
+   "parent": "Head",
+   "color": "#d9a58b",
+   "label": 0,
+   "description": "Outer skin of the reference specimen, cropped to the head. It is not the user's face.",
+   "source": "BodyParts3D 4.0 · FMA7163 · elements FJ2810",
+   "centroid": [
+    -0.85,
+    -13.91,
+    7.69
+   ],
+   "min": [
+    -79.99,
+    -141.03,
+    -124.69
+   ],
+   "max": [
+    78.64,
+    101.36,
+    105.25
+   ],
+   "voxels": 0
+  },
+  {
+   "id": "orbital_l",
+   "name": "Left orbital gyri",
+   "latin": "Gyri orbitales",
+   "group": "cortex",
+   "side": "left",
+   "parent": "Cerebral hemisphere",
+   "color": "#5b8fbd",
+   "label": 63,
+   "description": "Gyri on the underside of the frontal lobe, resting on the orbital roof. Orbitofrontal cortex takes part in networks for reward evaluation and decision making.",
+   "source": "BodyParts3D 4.0 · FMA256194 · elements FJ1793",
+   "centroid": [
+    15.81,
+    7.18,
+    31.14
+   ],
+   "min": [
+    0.74,
+    -6.24,
+    -1.93
+   ],
+   "max": [
+    41.08,
+    23.93,
+    65.26
+   ],
+   "voxels": 15105
+  },
+  {
+   "id": "orbital_r",
+   "name": "Right orbital gyri",
+   "latin": "Gyri orbitales",
+   "group": "cortex",
+   "side": "right",
+   "parent": "Cerebral hemisphere",
+   "color": "#74a6cf",
+   "label": 64,
+   "description": "Gyri on the underside of the frontal lobe, resting on the orbital roof. Orbitofrontal cortex takes part in networks for reward evaluation and decision making.",
+   "source": "BodyParts3D 4.0 · FMA256194 · elements FJ1794",
+   "centroid": [
+    -16.86,
+    7.31,
+    31.84
+   ],
+   "min": [
+    -42.31,
+    -5.95,
+    -2
+   ],
+   "max": [
+    -2.12,
+    23.91,
+    65.26
+   ],
+   "voxels": 15141
+  },
+  {
+   "id": "chiasm_l",
+   "name": "Left optic chiasm (half)",
+   "latin": "Chiasma opticum",
+   "group": "deep",
+   "side": "left",
+   "parent": "Diencephalon",
+   "color": "#e6d36b",
+   "label": 65,
+   "description": "Where fibres from the nasal halves of both retinas cross, anterior to the pituitary stalk.",
+   "source": "BodyParts3D 4.0 · optic chiasm · elements FJ1771",
+   "centroid": [
+    3.22,
+    -0.08,
+    5.18
+   ],
+   "min": [
+    -0.65,
+    -4.09,
+    0.11
+   ],
+   "max": [
+    6.64,
+    4.01,
+    10.43
+   ],
+   "voxels": 137
+  },
+  {
+   "id": "chiasm_r",
+   "name": "Right optic chiasm (half)",
+   "latin": "Chiasma opticum",
+   "group": "deep",
+   "side": "right",
+   "parent": "Diencephalon",
+   "color": "#f0df80",
+   "label": 66,
+   "description": "Where fibres from the nasal halves of both retinas cross, anterior to the pituitary stalk.",
+   "source": "BodyParts3D 4.0 · optic chiasm · elements FJ1818",
+   "centroid": [
+    -4.56,
+    -0.14,
+    5.34
+   ],
+   "min": [
+    -7.98,
+    -4.08,
+    0.12
+   ],
+   "max": [
+    -0.66,
+    4.01,
+    10.42
+   ],
+   "voxels": 119
+  },
+  {
+   "id": "mammillary_l",
+   "name": "Left mammillary body",
+   "latin": "Corpus mamillare",
+   "group": "deep",
+   "side": "left",
+   "parent": "Diencephalon",
+   "color": "#d17b9f",
+   "label": 67,
+   "description": "A small rounded nucleus of the hypothalamus that receives fibres from the fornix and takes part in memory circuits.",
+   "source": "BodyParts3D 4.0 · mammillary body · elements FJ1768",
+   "centroid": [
+    1.6,
+    0.98,
+    -5.81
+   ],
+   "min": [
+    -0.53,
+    -1.66,
+    -8.31
+   ],
+   "max": [
+    3.42,
+    3.36,
+    -3.8
+   ],
+   "voxels": 30
+  },
+  {
+   "id": "mammillary_r",
+   "name": "Right mammillary body",
+   "latin": "Corpus mamillare",
+   "group": "deep",
+   "side": "right",
+   "parent": "Diencephalon",
+   "color": "#de8fb0",
+   "label": 68,
+   "description": "A small rounded nucleus of the hypothalamus that receives fibres from the fornix and takes part in memory circuits.",
+   "source": "BodyParts3D 4.0 · mammillary body · elements FJ1815",
+   "centroid": [
+    -2.9,
+    0.52,
+    -5.86
+   ],
+   "min": [
+    -4.73,
+    -1.68,
+    -8.31
+   ],
+   "max": [
+    -0.78,
+    3.34,
+    -3.76
+   ],
+   "voxels": 30
+  }
+ ],
+ "originRAS": [
+  0,
+  100,
+  1540
+ ],
+ "faceFit": {
+  "matrix": [
+   0.0959349,
+   0.0010447,
+   -0.0009655,
+   0,
+   -0.0010681,
+   0.0959107,
+   -0.0023527,
+   0,
+   0.0009396,
+   0.0023631,
+   0.0959118,
+   0,
+   -0.0421542,
+   3.1115678,
+   -2.0405279,
+   1
+  ],
+  "rmsCm": 1.516,
+  "note": "Column-major similarity transform: model mm -> MediaPipe canonical face cm. Approximate, population-average."
+ }
 }

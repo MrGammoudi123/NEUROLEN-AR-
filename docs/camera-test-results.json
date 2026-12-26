@@ -1,5 +1,5 @@
 {
- "startMs": 28049,
+ "startMs": 15660,
  "centre": {
   "camera": "live",
   "err": "",
@@ -12,25 +12,27 @@
    5.4,
    -39.5
   ],
-  "rollDeg": 2.4,
+  "rollDeg": 2.3,
   "scale": 0.1027,
   "screen": [
    502,
    224
   ],
   "diag": {
-   "fps": 2.195389681668496,
-   "faceMs": 447.90000000037253,
-   "handMs": 167.1999999997206,
-   "rate": 2.195389681668496,
-   "age": 632.6999999997206,
-   "res": "768×432",
-   "calls": 42,
-   "triangles": 83990,
+   "renders": 79,
+   "startMs": 10892.200000000186,
+   "fps": 15.000937558597382,
+   "faceMs": 175.10000000009313,
+   "handMs": 206.6999999997206,
+   "rate": 2.812675792237009,
+   "age": 393.79999999981374,
+   "res": "512×288",
+   "calls": 44,
+   "triangles": 86378,
    "volume": "172×254×248 @ 1 mm",
-   "dropped": 0,
-   "heap": "26 MB JS heap",
-   "path": "main thread · CPU"
+   "dropped": 78,
+   "heap": "45 MB JS heap",
+   "path": "worker · CPU"
   }
  },
  "shifted": {
@@ -45,25 +47,27 @@
    5.4,
    -39.5
   ],
-  "rollDeg": 3.6,
+  "rollDeg": 3.5,
   "scale": 0.1027,
   "screen": [
    605,
    224
   ],
   "diag": {
-   "fps": 1.9049433279359913,
-   "faceMs": 547.6000000000931,
-   "handMs": 119,
-   "rate": 1.9049433279359913,
-   "age": 675.2999999998137,
-   "res": "768×432",
-   "calls": 64,
-   "triangles": 116062,
+   "renders": 107,
+   "startMs": 10892.200000000186,
+   "fps": 21.29100938739953,
+   "faceMs": 177.60000000009313,
+   "handMs": 166.89999999990687,
+   "rate": 1.935546307945412,
+   "age": 352.90000000000146,
+   "res": "512×288",
+   "calls": 66,
+   "triangles": 118450,
    "volume": "172×254×248 @ 1 mm",
-   "dropped": 0,
-   "heap": "26 MB JS heap",
-   "path": "main thread · CPU"
+   "dropped": 164,
+   "heap": "45 MB JS heap",
+   "path": "worker · CPU"
   }
  },
  "rolled": {
@@ -75,28 +79,30 @@
   "grabbing": 0,
   "pos": [
    0.6,
-   5.4,
+   5.5,
    -39.3
   ],
-  "rollDeg": -12.6,
+  "rollDeg": -12.7,
   "scale": 0.1027,
   "screen": [
    519,
    223
   ],
   "diag": {
-   "fps": 1.7649135192375618,
-   "faceMs": 449.6999999997206,
-   "handMs": 100,
-   "rate": 1.7649135192375618,
-   "age": 563.9999999996289,
-   "res": "768×432",
-   "calls": 64,
-   "triangles": 116062,
+   "renders": 129,
+   "startMs": 10892.200000000186,
+   "fps": 20.62628914307133,
+   "faceMs": 171.3000000002794,
+   "handMs": 249.60000000009313,
+   "rate": 3.7502343896493326,
+   "age": 264.9999999998108,
+   "res": "512×288",
+   "calls": 66,
+   "triangles": 118450,
    "volume": "172×254×248 @ 1 mm",
-   "dropped": 0,
-   "heap": "26 MB JS heap",
-   "path": "main thread · CPU"
+   "dropped": 228,
+   "heap": "45 MB JS heap",
+   "path": "worker · CPU"
   }
  },
  "closer": {
@@ -114,22 +120,24 @@
   "rollDeg": 2.3,
   "scale": 0.1027,
   "screen": [
-   501,
+   500,
    213
   ],
   "diag": {
-   "fps": 1.7909913136921332,
-   "faceMs": 493.59999999962747,
-   "handMs": 496.60000000009313,
-   "rate": 1.7909913136921332,
-   "age": 502.39999999981956,
-   "res": "768×432",
-   "calls": 64,
-   "triangles": 116062,
+   "renders": 151,
+   "startMs": 10892.200000000186,
+   "fps": 24.591776509935112,
+   "faceMs": 169.89999999990687,
+   "handMs": 211.8000000002794,
+   "rate": 3.934684241589618,
+   "age": 227.89999999963038,
+   "res": "512×288",
+   "calls": 66,
+   "triangles": 118450,
    "volume": "172×254×248 @ 1 mm",
-   "dropped": 0,
-   "heap": "26 MB JS heap",
-   "path": "main thread · CPU"
+   "dropped": 306,
+   "heap": "45 MB JS heap",
+   "path": "worker · CPU"
   }
  },
  "lost": {
@@ -144,25 +152,27 @@
    5.4,
    -33.7
   ],
-  "rollDeg": 2.4,
+  "rollDeg": 2.3,
   "scale": 0.1027,
   "screen": [
-   501,
+   500,
    213
   ],
   "diag": {
-   "fps": 1.8183471224656642,
-   "faceMs": 525.2000000001863,
-   "handMs": 566.8999999999069,
-   "rate": 1.8183471224656642,
-   "age": 580.5999999997148,
-   "res": "768×432",
-   "calls": 64,
-   "triangles": 116062,
+   "renders": 174,
+   "startMs": 10892.200000000186,
+   "fps": 34.836462163731326,
+   "faceMs": 117.6999999997206,
+   "handMs": 108,
+   "rate": 4.838397522740462,
+   "age": 109.80000000000291,
+   "res": "512×288",
+   "calls": 66,
+   "triangles": 118450,
    "volume": "172×254×248 @ 1 mm",
-   "dropped": 0,
-   "heap": "26 MB JS heap",
-   "path": "main thread · CPU"
+   "dropped": 410,
+   "heap": "45 MB JS heap",
+   "path": "worker · CPU"
   }
  },
  "recovered": {
@@ -175,27 +185,29 @@
   "pos": [
    -0.8,
    5.4,
-   -39.4
+   -39.5
   ],
-  "rollDeg": 2.4,
+  "rollDeg": 2.3,
   "scale": 0.1027,
   "screen": [
    502,
    224
   ],
   "diag": {
-   "fps": 1.894776732141726,
-   "faceMs": 412.20000000018626,
-   "handMs": 432.29999999981374,
-   "rate": 1.894776732141726,
-   "age": 439.79999999962456,
-   "res": "768×432",
-   "calls": 64,
-   "triangles": 116062,
+   "renders": 195,
+   "startMs": 10892.200000000186,
+   "fps": 21.29100938739953,
+   "faceMs": 130.89999999990687,
+   "handMs": 213.70000000018626,
+   "rate": 3.871092615890824,
+   "age": 221.9999999997235,
+   "res": "512×288",
+   "calls": 66,
+   "triangles": 118450,
    "volume": "172×254×248 @ 1 mm",
-   "dropped": 0,
-   "heap": "26 MB JS heap",
-   "path": "main thread · CPU"
+   "dropped": 487,
+   "heap": "45 MB JS heap",
+   "path": "worker · CPU"
   }
  },
  "hands": {
@@ -210,30 +222,32 @@
    7.5,
    -38.4
   ],
-  "rollDeg": 3.2,
+  "rollDeg": 3.1,
   "scale": 0.1027,
   "screen": [
    491,
-   197
+   196
   ],
   "diag": {
-   "fps": 1.8751171948246919,
-   "faceMs": 491.39999999990687,
-   "handMs": 129.8000000002794,
-   "rate": 1.8751171948246919,
-   "age": 630.3999999999069,
-   "res": "768×432",
-   "calls": 64,
-   "triangles": 116062,
+   "renders": 213,
+   "startMs": 10892.200000000186,
+   "fps": 13.151405556468784,
+   "faceMs": 315.29999999981374,
+   "handMs": 347.89999999990687,
+   "rate": 1.643925694558598,
+   "age": 677.9999999998108,
+   "res": "512×288",
+   "calls": 68,
+   "triangles": 133450,
    "volume": "172×254×248 @ 1 mm",
-   "dropped": 0,
-   "heap": "26 MB JS heap",
-   "path": "main thread · CPU"
+   "dropped": 525,
+   "heap": "45 MB JS heap",
+   "path": "worker · CPU"
   }
  },
  "ratios": [
   {
-   "ratio": 0.21,
+   "ratio": 0.22,
    "pinching": true,
    "pose": "pinch",
    "at": [
@@ -242,7 +256,7 @@
    ]
   },
   {
-   "ratio": 0.15,
+   "ratio": 0.16,
    "pinching": true,
    "pose": "pinch",
    "at": [
@@ -254,15 +268,15 @@
  "anchors": {
   "points": [
    {
-    "x": 588.2281807391383,
-    "y": 198.735551144213
+    "x": 588.1123712548168,
+    "y": 198.57766295978178
    },
    {
-    "x": 392.51079751230486,
-    "y": 207.44347390226986
+    "x": 392.3658358189004,
+    "y": 207.04869542240914
    }
   ],
-  "radius": 186.11545507927954
+  "radius": 186.13325665997468
  },
  "pulled": {
   "camera": "live",
@@ -272,29 +286,31 @@
   "attach": "free",
   "grabbing": 2,
   "pos": [
-   -1.9,
+   -1.8,
    7.5,
-   -36.4
+   -34.5
   ],
-  "rollDeg": 3.1,
-  "scale": 0.108,
+  "rollDeg": 2.9,
+  "scale": 0.1099,
   "screen": [
-   488,
-   191
+   487,
+   186
   ],
   "diag": {
-   "fps": 1.621665450417575,
-   "faceMs": 533.5,
-   "handMs": 132.10000000009313,
-   "rate": 1.621665450417575,
-   "age": 669.5999999998166,
-   "res": "768×432",
-   "calls": 64,
-   "triangles": 116062,
+   "renders": 229,
+   "startMs": 10892.200000000186,
+   "fps": 10.2863020744042,
+   "faceMs": 349.5,
+   "handMs": 399.90000000037253,
+   "rate": 0.8571918395336834,
+   "age": 416.79999999962456,
+   "res": "512×288",
+   "calls": 68,
+   "triangles": 133450,
    "volume": "172×254×248 @ 1 mm",
-   "dropped": 0,
-   "heap": "26 MB JS heap",
-   "path": "main thread · CPU"
+   "dropped": 559,
+   "heap": "45 MB JS heap",
+   "path": "worker · CPU"
   }
  },
  "released": {
@@ -305,29 +321,31 @@
   "attach": "free",
   "grabbing": 0,
   "pos": [
-   -1.9,
+   -1.8,
    7.5,
-   -36.4
+   -34.5
   ],
-  "rollDeg": 3.1,
-  "scale": 0.1091,
+  "rollDeg": 2.9,
+  "scale": 0.1105,
   "screen": [
    487,
-   191
+   186
   ],
   "diag": {
-   "fps": 1.7911517105498973,
-   "faceMs": 487.70000000018626,
-   "handMs": 134,
-   "rate": 1.7911517105498973,
-   "age": 629.6999999999098,
-   "res": "768×432",
-   "calls": 64,
-   "triangles": 116062,
+   "renders": 237,
+   "startMs": 10892.200000000186,
+   "fps": 12.382131631584027,
+   "faceMs": 314.60000000009313,
+   "handMs": 290,
+   "rate": 1.9049433279360042,
+   "age": 306.89999999990687,
+   "res": "512×288",
+   "calls": 68,
+   "triangles": 133450,
    "volume": "172×254×248 @ 1 mm",
-   "dropped": 0,
-   "heap": "26 MB JS heap",
-   "path": "main thread · CPU"
+   "dropped": 573,
+   "heap": "45 MB JS heap",
+   "path": "worker · CPU"
   }
  },
  "headMovedWhileDetached": {
@@ -338,29 +356,31 @@
   "attach": "free",
   "grabbing": 0,
   "pos": [
-   -1.9,
+   -1.8,
    7.5,
-   -36.4
+   -34.5
   ],
-  "rollDeg": 3.1,
-  "scale": 0.1091,
+  "rollDeg": 2.9,
+  "scale": 0.1105,
   "screen": [
    487,
-   191
+   186
   ],
   "diag": {
-   "fps": 1.9049433279360042,
-   "faceMs": 458.29999999981374,
-   "handMs": 481,
-   "rate": 1.9049433279360042,
-   "age": 485.4999999997235,
-   "res": "768×432",
-   "calls": 64,
-   "triangles": 116062,
+   "renders": 259,
+   "startMs": 10892.200000000186,
+   "fps": 25.31408213013334,
+   "faceMs": 139.79999999981374,
+   "handMs": 293.40000000037253,
+   "rate": 2.812675792237038,
+   "age": 308.8999999996304,
+   "res": "512×288",
+   "calls": 66,
+   "triangles": 118450,
    "volume": "172×254×248 @ 1 mm",
-   "dropped": 0,
-   "heap": "26 MB JS heap",
-   "path": "main thread · CPU"
+   "dropped": 645,
+   "heap": "45 MB JS heap",
+   "path": "worker · CPU"
   }
  },
  "reattached": {
@@ -375,25 +395,27 @@
    5.4,
    -39.5
   ],
-  "rollDeg": 2.4,
+  "rollDeg": 2.3,
   "scale": 0.1027,
   "screen": [
    502,
    224
   ],
   "diag": {
-   "fps": 1.690331304935751,
-   "faceMs": 465.29999999981374,
-   "handMs": 480.90000000037253,
-   "rate": 1.690331304935751,
-   "age": 488.20000000001164,
-   "res": "768×432",
-   "calls": 64,
-   "triangles": 116062,
+   "renders": 281,
+   "startMs": 10892.200000000186,
+   "fps": 22.624434389140465,
+   "faceMs": 229,
+   "handMs": 183.89999999990687,
+   "rate": 1.9673421207948232,
+   "age": 193.8000000000029,
+   "res": "512×288",
+   "calls": 66,
+   "triangles": 118450,
    "volume": "172×254×248 @ 1 mm",
-   "dropped": 0,
-   "heap": "26 MB JS heap",
-   "path": "main thread · CPU"
+   "dropped": 712,
+   "heap": "45 MB JS heap",
+   "path": "worker · CPU"
   }
  },
  "gestureUi": {
@@ -405,7 +427,6 @@
   "ended"
  ],
  "log": [
-  "Vision worker unavailable, using main thread Error: Vision worker timed out\n    at http://localhost:4175/:4453:70449",
   "INFO: Created TensorFlow Lite XNNPACK delegate for CPU."
  ]
 }

@@ -22,6 +22,8 @@ export interface Scene {
   group(id: string): string | null;
   /** move one separated part (exploded bone or extracted brain) by a world-space delta / rotation */
   movePart(id: string, worldDelta: Vector3, rotate: { x: number; y: number }): void;
+  /** true when the extracted brain has been brought back over the skull */
+  brainNearHome?(): boolean;
 }
 
 export interface Host {
@@ -29,6 +31,8 @@ export interface Host {
   set(p: Partial<AppState>): void;
   select(id: string | null): void;
   sound(name: 'pinch' | 'detach' | 'attach' | 'lock' | 'select'): void;
+  /** visible gesture feedback */
+  feedback?(kind: 'armed' | 'accepted' | 'rejected', text: string): void;
 }
 
 export const SCALE_LIMITS = { min: 0.45, max: 2.6 };
@@ -44,6 +48,7 @@ interface Frame {
   sep: number;
   angle: number;
   sizes: number[];
+  tilt: number;
   anchorWorld: Vector3;
 }
 interface Press { x: number; y: number; t: number; lastX: number; lastY: number; moved: number; multi: boolean; part: string | null; frames: number }
@@ -66,7 +71,8 @@ export class Controller {
   setHome(distance: number) {
     this.home.position.set(0, 0, -distance);
     if (this.host.get().attach !== 'free') return;
-    this.object = clonePose(this.home);
+    // a resize (rotation of a phone, a panel opening) recentres but must not undo the user's turn and zoom
+    this.object.position.copy(this.home.position);
   }
 
   attach() {
@@ -140,6 +146,12 @@ export class Controller {
         press.moved = Math.max(press.moved, Math.hypot(p.x - press.x, p.y - press.y));
       } else if (press && !p.pinch) {
         this.presses.delete(p.id);
+        // drag the extracted brain back over the skull and let go to reinsert it
+        if (!p.cancelled && press.part === 'brain' && press.moved > 20 && this.host.get().brainOut && this.scene.brainNearHome?.()) {
+          this.host.set({ brainOut: false });
+          this.host.sound('attach');
+          this.host.feedback?.('accepted', 'Brain reinserted');
+        }
         if (!p.cancelled && !press.multi && press.moved < 14 && (now - press.t < 700 || press.frames <= 1)) this.tap(p);
       }
     }
@@ -201,6 +213,7 @@ export class Controller {
       sep: Math.max(40, Math.hypot(a.x - b.x, a.y - b.y)),
       angle: this.handAngle(a, b),
       sizes: [a.size, b.size],
+      tilt: (a.tilt + b.tilt) / 2,
       anchorWorld: this.scene.unproject(mid.x, mid.y, -this.object.position.z),
     };
   }
@@ -214,7 +227,7 @@ export class Controller {
   private handleExtraction(grab: Pointer[]) {
     const s = this.host.get();
     if (grab.length < 2) {
-      if (s.attach === 'armed') this.host.set({ attach: 'attached' });
+      if (s.attach === 'armed') { this.host.set({ attach: 'attached' }); this.host.feedback?.('rejected', 'Released before pulling'); }
       this.frame = null;
       return;
     }
@@ -227,7 +240,8 @@ export class Controller {
         this.frame = this.capture(grab, grab.map((g) => g.id).join('+'));
         this.host.set({ attach: 'armed' });
         this.host.sound('lock');
-      }
+        this.host.feedback?.('armed', 'Grabbed: now pull away');
+      } else if (a.source === 'hand') this.host.feedback?.('rejected', 'Pinch beside the two dashed circles');
       return;
     }
     const f = this.frame;
@@ -241,6 +255,7 @@ export class Controller {
       // Preserve the current world transform: re-capture the frame so nothing jumps.
       this.frame = this.capture(grab, f.ids);
       this.host.set({ attach: 'free', grabbing: 2 });
+      this.host.feedback?.('accepted', 'Skull detached');
       this.host.sound('detach');
     }
   }
@@ -265,7 +280,12 @@ export class Controller {
       d = Math.sign(d) * Math.max(0, Math.abs(d) - 0.08);
       yaw = clamp(d * 1.8, -1.2, 1.2);
     }
+    // Tipping both hands forward or back tips the model, like holding a box. Dead-zoned: finger depth is noisy.
+    let tip = (a.tilt + b.tilt) / 2 - f.tilt;
+    tip = Math.sign(tip) * Math.max(0, Math.abs(tip) - 0.15);
+    const pitch = a.source === 'hand' ? clamp(-tip * 1.6, -1.2, 1.2) : 0;
     this.object.quaternion.copy(f.object.quaternion)
+      .premultiply(new Quaternion().setFromAxisAngle(X, pitch))
       .premultiply(new Quaternion().setFromAxisAngle(Y, yaw))
       .premultiply(new Quaternion().setFromAxisAngle(Z, roll));
     this.clampWorkspace();

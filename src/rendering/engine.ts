@@ -12,11 +12,12 @@ import type { Pose } from '../tracking/filters';
 import { loadVolume, sampleNearest, type Volume } from '../volumes/nifti';
 import { anatomyMaterial, capMaterial, holoMaterial, outlineMaterial, thicknessMaterial, xrayResolveMaterial, type SharedUniforms } from './materials';
 import { asset } from '../utilities/asset';
+import { HandOccluder, type OccluderHand } from './handOccluder';
 
 export interface MriSettings { modality: 't1' | 't2'; window: number; level: number; overlay: boolean }
 export const mri: MriSettings = { modality: 't1', window: 230, level: 115, overlay: false };
 
-interface Item { s: Structure; mesh: THREE.Mesh; prepass: THREE.Mesh; std: THREE.MeshStandardMaterial; holo: THREE.ShaderMaterial; offset: THREE.Vector3; quat: THREE.Quaternion; opacity: number }
+interface Item { s: Structure; mesh: THREE.Mesh; prepass: THREE.Mesh; std: THREE.MeshStandardMaterial | THREE.MeshLambertMaterial; holo: THREE.ShaderMaterial; offset: THREE.Vector3; quat: THREE.Quaternion; opacity: number; home?: boolean }
 
 const TISSUE_COLORS: Record<number, [number, number, number, number]> = { 1: [0, 180, 216, 0.45], 2: [238, 102, 119, 0.4], 3: [255, 209, 102, 0.35] };
 const BRAIN = new Set(['cortex', 'cerebellum', 'brainstem', 'white', 'deep', 'ventricle']);
@@ -31,6 +32,15 @@ export function sliceSpec(s: AppState, size: number): SliceSpec {
     center: isMri ? [0, 5, -18] : [0, -8, -5], origin: isMri ? MNI_ORIGIN_RAS : BP3D_ORIGIN_RAS,
   };
 }
+
+function isSoftwareGl(): boolean {
+  const gl = document.createElement('canvas').getContext('webgl2');
+  const info = gl?.getExtension('WEBGL_debug_renderer_info');
+  const name = info ? String(gl!.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+  gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  return /swiftshader|llvmpipe|software/i.test(name);
+}
+const cheapMaterial = () => new THREE.MeshLambertMaterial({ vertexColors: true });
 
 export class Engine implements InteractionScene {
   readonly renderer: THREE.WebGLRenderer;
@@ -71,9 +81,18 @@ export class Engine implements InteractionScene {
   lensAt: { x: number; y: number } | null = null;
   state!: AppState;
   stats = { calls: 0, triangles: 0 };
+  /** non-uniform face-proportion correction applied to the worn model (x = width, y = height) */
+  shape: [number, number] = [1, 1];
+  /** bumped whenever assets arrive, so render-on-demand redraws */
+  version = 0;
+  /** no hardware GPU: every rendered pixel competes with tracking for the processor */
+  readonly lowPower: boolean;
+  private occluder = new HandOccluder();
+  private erase = new THREE.ShaderMaterial({ vertexShader: '#include <common>\nvoid main(){ vec4 p = vec4(position,1.);\n#ifdef USE_INSTANCING\n p = instanceMatrix*p;\n#endif\n gl_Position = projectionMatrix*modelViewMatrix*p; }', fragmentShader: 'void main(){ gl_FragColor = vec4(0.); }', blending: THREE.NoBlending });
 
   constructor(readonly canvas: HTMLCanvasElement) {
-    this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: false });
+    this.lowPower = isSoftwareGl();
+    this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !this.lowPower, premultipliedAlpha: true, preserveDrawingBuffer: false });
     this.renderer.localClippingEnabled = true;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.88;
@@ -84,7 +103,7 @@ export class Engine implements InteractionScene {
     const key = new THREE.DirectionalLight('#fff0da', 1.9); key.position.set(-35, 45, 35);
     const rim = new THREE.DirectionalLight('#4ad9ff', 1.1); rim.position.set(45, 10, -40);
     const fill = new THREE.HemisphereLight('#bcd8ff', '#1a1420', 0.15);
-    this.scene.add(key, rim, fill, this.root, this.mriRoot);
+    this.scene.add(key, rim, fill, this.root, this.mriRoot, this.occluder.group);
     this.root.add(this.brain);
 
     this.cap = new THREE.Mesh(new THREE.PlaneGeometry(270, 270), capMaterial());
@@ -101,6 +120,22 @@ export class Engine implements InteractionScene {
     this.lens.add(ring);
     this.lensScene.add(this.lens);
     THREE.Mesh.prototype.raycast = acceleratedRaycast;
+  }
+
+  setHands(hands: OccluderHand[], offset = 0) {
+    const video = this.camera.view;
+    // focal length in canvas px, from the same intrinsics that place the head
+    const focal = (video?.enabled ? video.fullHeight : this.height) / 2 / Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2);
+    this.occluder.update(hands, focal, (x, y, d) => this.unproject(x, y, d), offset);
+  }
+
+  /** After a restored WebGL context, render-target derived textures must be rebuilt. */
+  restore() {
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    this.scene.environment?.dispose();
+    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    this.version++;
   }
 
   private async loadGlb(url: string, onBytes: () => void) {
@@ -147,7 +182,7 @@ export class Engine implements InteractionScene {
         const s = BY_ID.get(name);
         if (!s) continue;
         geometry.boundsTree = new MeshBVH(geometry, { indirect: true });
-        const std = anatomyMaterial(this.shared, s.group === 'bone' || s.group === 'mandible' ? 0.68 : s.group === 'teeth' ? 0.35 : 0.55);
+        const std = this.lowPower && this.state?.settings.quality !== 'high' ? cheapMaterial() : anatomyMaterial(this.shared, s.group === 'bone' || s.group === 'mandible' ? 0.68 : s.group === 'teeth' ? 0.35 : 0.55, BRAIN.has(s.group) || s.group === 'skin' ? 1 : 0);
         const mesh = new THREE.Mesh(geometry, std);
         mesh.userData.id = s.id;
         const prepass = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true }));
@@ -159,6 +194,7 @@ export class Engine implements InteractionScene {
       }
     }
     this.setupCap(vol as Volume);
+    this.version++;
     return [...this.items.keys()].length;
   }
 
@@ -189,13 +225,14 @@ export class Engine implements InteractionScene {
   }
 
   /** Camera intrinsics. In AR the MediaPipe metric space (vertical FOV 63 deg) is matched and the object-fit:cover crop reproduced. */
-  setView(width: number, height: number, pixelRatio: number, video: { w: number; h: number } | null, shiftUp = 0) {
+  setView(width: number, height: number, pixelRatio: number, video: { w: number; h: number } | null, shiftUp = 0, quadrant = false) {
     this.width = width; this.height = height;
     this.renderer.setPixelRatio(pixelRatio);
     this.renderer.setSize(width, height, false);
     const db = this.renderer.getDrawingBufferSize(new THREE.Vector2());
     this.thickRT.setSize(Math.max(4, db.x), Math.max(4, db.y));
     this.camera.clearViewOffset();
+    this.camera.zoom = quadrant ? 0.5 : 1;
     if (video) {
       const k = Math.max(width / video.w, height / video.h);
       const dw = video.w * k, dh = video.h * k;
@@ -205,7 +242,9 @@ export class Engine implements InteractionScene {
     } else {
       this.camera.fov = 35;
       this.camera.aspect = width / height;
-      if (shiftUp) this.camera.setViewOffset(width, height, 0, shiftUp, width, height);
+      // MRI workstation: the model is centred in the lower right quadrant
+      if (quadrant) this.camera.setViewOffset(width, height, width > 700 ? -width * 0.14 : -width / 4, -height / 4 + 20, width, height);
+      else if (shiftUp) this.camera.setViewOffset(width, height, 0, shiftUp, width, height);
     }
     this.camera.updateProjectionMatrix();
     this.lensCam.right = width; this.lensCam.top = height;
@@ -233,7 +272,26 @@ export class Engine implements InteractionScene {
     else { const it = this.items.get(id); if (it) { it.offset.add(local); it.quat.premultiply(worldQ); } }
   }
 
+  brainNearHome() {
+    const pivot = new THREE.Vector3(0, 10, -5);
+    this.scene.updateMatrixWorld();
+    const home = this.project(this.root.localToWorld(pivot.clone()));
+    const brain = this.project(this.brain.localToWorld(pivot.clone()));
+    // within about 6 cm of anatomy scale on screen
+    const reach = Math.hypot(home.x - this.project(this.root.localToWorld(pivot.clone().add(new THREE.Vector3(60, 0, 0)))).x, 0);
+    return Math.hypot(brain.x - home.x, brain.y - home.y) < Math.max(40, reach);
+  }
+
+  resetPart(id: string) {
+    const it = this.items.get(id);
+    if (!it) return;
+    // cancel the explosion displacement for this one bone
+    it.home = true; this.version++;
+  }
+
   resetParts() {
+    this.items.forEach((it) => (it.home = false));
+    this.version++;
     this.brainManual.set(0, 0, 0);
     this.brainQuat.identity();
     this.items.forEach((it) => { it.offset.set(0, 0, 0); it.quat.identity(); });
@@ -279,9 +337,22 @@ export class Engine implements InteractionScene {
   sync(state: AppState, pose: Pose, dt: number) {
     this.state = state;
     const isMri = state.mode === 'mri';
+    const compare = state.brainRef && !isMri;
     this.root.visible = !isMri;
-    this.mriRoot.visible = isMri;
+    this.mriRoot.visible = isMri || compare;
     for (const g of [this.root, this.mriRoot]) { g.position.copy(pose.position); g.quaternion.copy(pose.quaternion); g.scale.setScalar(pose.scale); }
+    this.root.scale.set(pose.scale * this.shape[0], pose.scale * this.shape[1], pose.scale);
+    // comparison: two references side by side, each in its own coordinates, never overlaid
+    if (compare) {
+      const side = new THREE.Vector3(88 * pose.scale, 0, 0).applyQuaternion(pose.quaternion);
+      this.root.position.sub(side);
+      this.mriRoot.position.add(side);
+      this.loadReferenceBrain();
+    }
+    // a clip plane left over from MRI mode must not cut the comparison surface
+    if (compare && this.mriMesh) (this.mriMesh.material as THREE.Material).clippingPlanes = [];
+    if (this.mriPlane && compare) this.mriPlane.visible = false;
+    this.root.updateMatrixWorld();
     const k = state.settings.reducedMotion ? 1 : 1 - Math.exp(-dt * 8);
 
     this.explodeNow += (state.explode - this.explodeNow) * k;
@@ -296,9 +367,8 @@ export class Engine implements InteractionScene {
 
     const sliceOn = state.slice.on;
     const n = new THREE.Vector3(...sliceNormal(state)).multiplyScalar(state.slice.flip ? -1 : 1);
-    const wn = n.clone().applyQuaternion(pose.quaternion);
-    const offsetPoint = new THREE.Vector3(...sliceNormal(state)).multiplyScalar(state.slice.offset * pose.scale).applyQuaternion(pose.quaternion).add(pose.position);
-    this.clip.setFromNormalAndCoplanarPoint(wn.negate(), offsetPoint);
+    const local = new THREE.Plane().setFromNormalAndCoplanarPoint(n.clone().negate(), new THREE.Vector3(...sliceNormal(state)).multiplyScalar(state.slice.offset));
+    this.clip.copy(local).applyMatrix4(this.root.matrixWorld);
     const planes = sliceOn && state.slice.clip ? [this.clip] : [];
 
     const lineVerts: number[] = [];
@@ -313,6 +383,7 @@ export class Engine implements InteractionScene {
       let op = state.opacity[key];
       if (state.hidden.includes(s.id)) op = 0;
       if (state.isolated) op = s.id === state.isolated ? 1 : 0;
+      if (compare) op = BRAIN.has(s.group) ? (s.group === 'cortex' || s.group === 'cerebellum' || s.group === 'brainstem' ? 1 : 0) : 0;
       it.opacity = op;
       mesh.visible = op > 0.015 && !(enclosed && s.id !== state.selected && (s.group === 'white' || s.group === 'deep' || s.group === 'ventricle'));
 
@@ -324,7 +395,8 @@ export class Engine implements InteractionScene {
       if (s.id === 'teeth_upper') dir.set(0, -0.35, 1).normalize();
       if (!state.explode) { it.offset.multiplyScalar(1 - k); it.quat.slerp(new THREE.Quaternion(), k); }
       if (bone) {
-        const shift = dir.multiplyScalar(this.explodeNow * (s.group === 'bone' ? 75 : 60)).add(it.offset);
+        if (state.explode < 0.02) it.home = false;
+        const shift = it.home ? new THREE.Vector3() : dir.multiplyScalar(this.explodeNow * (s.group === 'bone' ? 75 : 60)).add(it.offset);
         mesh.quaternion.copy(it.quat);
         mesh.position.copy(shift).add(c).sub(c.clone().applyQuaternion(it.quat));
         if (this.explodeNow > 0.02 && mesh.visible) lineVerts.push(c.x, c.y, c.z, c.x + shift.x, c.y + shift.y, c.z + shift.z);
@@ -386,6 +458,7 @@ export class Engine implements InteractionScene {
 
     this.shared.uSpotOn.value = state.tool === 'spotlight' ? 1 : 0;
     if (isMri) this.syncMri(state, pm, planes);
+    else if (this.mriPlane) this.mriPlane.visible = false;
   }
 
   setSpot(point: THREE.Vector3 | null) { if (point) this.shared.uSpot.value.copy(point); this.shared.uSpotRadius.value = 70 * this.root.scale.x; }
@@ -407,6 +480,17 @@ export class Engine implements InteractionScene {
     });
   }
 
+  private referenceRequested = false;
+  private loadReferenceBrain() {
+    if (this.referenceRequested) return;
+    this.referenceRequested = true;
+    this.loadGlb(asset('models/mni_cortex.glb'), () => {}).then(([m]) => {
+      this.mriMesh = new THREE.Mesh(m.geometry, new THREE.MeshStandardMaterial({ color: '#b9a3a8', roughness: 0.7, side: THREE.DoubleSide }));
+      this.mriRoot.add(this.mriMesh);
+      this.version++;
+    }).catch((e) => { this.referenceRequested = false; console.error('MNI surface failed', e); });
+  }
+
   private syncMri(state: AppState, pm: THREE.Matrix4, planes: THREE.Plane[]) {
     if (!this.mriPlane) {
       this.mriCanvas.width = this.mriCanvas.height = 256;
@@ -415,10 +499,7 @@ export class Engine implements InteractionScene {
       this.mriPlane = new THREE.Mesh(new THREE.PlaneGeometry(250, 250), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, toneMapped: false, alphaTest: 0.5, transparent: true }));
       this.mriPlane.matrixAutoUpdate = false;
       this.mriRoot.add(this.mriPlane);
-      this.loadGlb(asset('models/mni_cortex.glb'), () => {}).then(([m]) => {
-        this.mriMesh = new THREE.Mesh(m.geometry, new THREE.MeshStandardMaterial({ color: '#8c93a8', roughness: 0.7, side: THREE.DoubleSide }));
-        this.mriRoot.add(this.mriMesh);
-      }).catch((e) => console.error('MNI surface failed', e));
+      this.loadReferenceBrain();
     }
     this.mriPlane.visible = state.slice.on;
     this.mriPlane.matrix.copy(pm);
@@ -472,6 +553,15 @@ export class Engine implements InteractionScene {
     r.setRenderTarget(null);
     (this.resolve.material as THREE.ShaderMaterial).uniforms.tThick.value = this.thickRT.texture;
     r.render(this.quadScene, this.quadCam);
+    // hands in front: erase those pixels again so the real hand shows through
+    if (this.occluder.active) {
+      const others = this.scene.children.filter((c) => c !== this.occluder.group && c.visible);
+      others.forEach((c) => (c.visible = false));
+      this.scene.overrideMaterial = this.erase;
+      r.autoClear = false; r.clearDepth(); r.render(this.scene, this.camera); r.autoClear = true;
+      this.scene.overrideMaterial = null;
+      others.forEach((c) => (c.visible = true));
+    }
   }
 
   /** A real second rendering pass of the same scene through a narrowed view frustum. */

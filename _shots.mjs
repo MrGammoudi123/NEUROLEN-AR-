@@ -1,0 +1,18 @@
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import { readFileSync, mkdirSync } from 'node:fs';
+const server = spawn('npx', ['vite', 'preview', '--port', '4400', '--strictPort'], { stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 2500));
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
+p.on('pageerror', (e) => console.log('pageerror', e.message));
+p.on('console', (m) => m.type() === 'error' && console.log('console', m.text().slice(0, 300)));
+await p.goto('http://localhost:4400/');
+await p.waitForFunction(() => window.__neurolens?.rt.engine.labelVolume && !window.__neurolens.getState().loading, null, { timeout: 60000 });
+await p.getByRole('button', { name: 'Explore without camera' }).click();
+const shot = async (n, fn, wait = 3500) => { if (fn) await p.evaluate(fn); await p.waitForTimeout(wait); await p.screenshot({ path: `/tmp/s_${n}.png` }); };
+await shot('inferior', () => { const { rt, setState, getState } = window.__neurolens; rt.setMode('atlas'); setState({ opacity: { ...getState().opacity, skull: 0, mandible: 0, teeth: 0 } }); rt.controller.recenter(); rt.controller.rotate(0, -1.45); rt.controller.zoom(1.4); });
+await shot('slice', () => { const { rt, setState } = window.__neurolens; rt.restore(); rt.setTool('slice'); rt.controller.recenter(); setState((s) => ({ slice: { ...s.slice, kind: 'sagittal', offset: 4 } })); rt.controller.rotate(1.57, 0); rt.controller.zoom(1.4); });
+await shot('workstation', () => { const { rt, setState } = window.__neurolens; rt.restore(); rt.setMode('mri'); setState({ workstation: true }); }, 6000);
+await shot('compare', () => { const { rt, setState } = window.__neurolens; rt.restore(); setState({ brainRef: true }); rt.controller.recenter(); rt.controller.rotate(0, -1.3); }, 5000);
+await b.close(); server.kill();

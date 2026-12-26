@@ -1,24 +1,29 @@
-# Known limitations
+# Known limitations (V2)
 
 ## Not verified
-- **No physical webcam, person or hardware GPU was available.** Camera tests used AI-generated still images moved on a canvas. Real-world jitter, latency, motion blur, lighting, true yaw/pitch, hand crossing and occlusion are untested.
-- **Gestures not exercised with real landmarks:** flat hand, single fist, and two-hand rotation/scaling (synthetic pointer fixtures only). Verified with real landmarks: two-hand pinch, detach pull, pinch on buttons, open palm, two fists.
-- **No physical phone or tablet**; mobile results are Chromium emulation. Safari and Firefox were not tested.
-- **Web Worker inference** hung while creating MediaPipe in headless Chromium (classic and module workers). The app tries it once for 12 s and falls back to the main thread. Whether the worker succeeds on real hardware is unknown; on the main thread, inference shares time with rendering and camera start-up takes up to ~12 s longer when the worker fails.
-- Embedded-frame permission behaviour of any particular host was not tested.
+- **No physical webcam, person, phone, tablet or hardware GPU was available.** Camera tests draw AI-generated still images to a canvas that replaces `getUserMedia`. Real jitter, latency, motion blur, lighting, true yaw/pitch, hand crossing and grabbing comfort are untested.
+- **Occlusion** was checked only with a composited still hand (`docs/screenshots/v2/occlusion-on.png` vs `-off.png`), not with real fingers wrapping around the skull.
+- **GPU delegate in the worker** has never run here (software GL selects CPU).
+- Two-hand pitch, rotation, scaling and brain reinsertion: unit tests with synthetic pointers only.
+- Safari, Firefox, Android Chrome: not tested. Module workers need Safari 15+ / Firefox 114+; older browsers use the main-thread path, itself untested there.
+- No deployed HTTPS host was tested.
 
-## Anatomy
-- One male reference specimen; not the user's anatomy.
-- No separate orbital gyri / gyrus rectus in the source, so the underside of the frontal lobes is open and shows white matter. This is visible from the front through a transparent skull.
-- Small structures (sutures, foramina, thin orbital plates) are limited by the 99 %-reduced source, decimation and 1 mm voxels. Cut surfaces look stair-stepped close up.
-- White matter comprises the source's cerebral white matter and internal capsule meshes only. Voxels between meshes (CSF, soft tissue) are empty.
-- Head fit residual ≈ 13 mm RMS against the canonical face; adjust size/height/depth in Settings.
-- Educational text has not had expert review. No Latin names for individual gyri (gyri are merged into lobes).
+## Tracking and interaction
+- One camera: all depth is an estimate. Hand depth assumes the palm is roughly facing the camera; a palm seen edge-on is unreliable.
+- The occluder is a capsule model: its edges are hard and do not follow skin outline, sleeves or wrists.
+- Head registration residual is still **≈ 13 mm RMS** against the canonical face. V2 adds a ±8 % proportion adjustment; it does not reduce that residual in any measured sense.
+- Prediction can overshoot slightly on abrupt stops.
+- One face is tracked.
 
-## Interaction
-- Depth from one camera is approximate; yaw from palm size is coarse; pitch requires the Turn tool.
-- One face is tracked. After a long loss, a different person who stays in view will eventually be adopted.
-- Occlusion: your real hands are always drawn *behind* the virtual anatomy (no hand segmentation).
-- No separate "MRI-style simulation" mode (optional in the brief; deliberately omitted).
-- Individual exploded bones can be restored only all together ("Reassemble skull").
-- Geometry detail changes (quality setting) apply after reload. No KTX2 textures (the models have none). IndexedDB is not used; Cache Storage holds offline data.
+## Anatomy and MRI
+- One male reference specimen; never the user's anatomy. The source meshes are 99 %-reduced, so sutures, foramina and thin plates are coarse.
+- Smooth cut surfaces are a display filter on 1 mm voxels, not added detail; features thinner than a voxel can look slightly narrower. The 2D specimen slice panel still uses nearest-neighbour.
+- Voxels between meshes (CSF, soft tissue) are empty. No separately labelled gyrus rectus.
+- MNI reference and specimen are **not registered** (no validated registration was attempted) and are never overlaid.
+- Educational text has had no expert review. Latin terms are given per structure, not per gyrus.
+
+## Other
+- Without a hardware GPU the image is deliberately reduced and AR redraws about 3 times per second.
+- If a bundled tracking file is missing or damaged it is fetched from jsDelivr or Google storage (hash-checked).
+- Exploded bones can be returned one at a time with a button, not snapped back by gesture.
+- Quality changes that affect geometry or materials apply after reload.

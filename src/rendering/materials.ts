@@ -3,16 +3,16 @@ import * as THREE from 'three';
 export interface SharedUniforms { uSpot: { value: THREE.Vector3 }; uSpotOn: { value: number }; uSpotRadius: { value: number } }
 
 /** Physically based bone / tissue with baked AO (vertex colour), fine tonal variation and the inspection spotlight. */
-export function anatomyMaterial(shared: SharedUniforms, roughness: number) {
+export function anatomyMaterial(shared: SharedUniforms, roughness: number, soft = 0) {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness, metalness: 0, envMapIntensity: 0.34 });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, shared);
+    Object.assign(s.uniforms, shared, { uSoft: { value: soft } });
     s.vertexShader = s.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vObj; varying vec3 vWorld;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvObj = position; vWorld = (modelMatrix * vec4(position,1.)).xyz;');
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
-        varying vec3 vObj; varying vec3 vWorld; uniform vec3 uSpot; uniform float uSpotOn; uniform float uSpotRadius;
+        varying vec3 vObj; varying vec3 vWorld; uniform vec3 uSpot; uniform float uSpotOn; uniform float uSpotRadius; uniform float uSoft;
         float nlHash(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7)))*43758.5453); }
         float nlNoise(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
           return mix(mix(mix(nlHash(i),nlHash(i+vec3(1,0,0)),f.x), mix(nlHash(i+vec3(0,1,0)),nlHash(i+vec3(1,1,0)),f.x), f.y),
@@ -23,8 +23,13 @@ export function anatomyMaterial(shared: SharedUniforms, roughness: number) {
         diffuseColor.rgb *= mix(vec3(1.), vColor.rgb, .45);`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + (nlN-.5)*.35, .25, 1.);')
       .replace('#include <opaque_fragment>', `if (uSpotOn > .5) { float k = smoothstep(uSpotRadius*.55, uSpotRadius, distance(vWorld,uSpot)); outgoingLight *= mix(1.25, .16, k); }
+        float nlRim = pow(1. - clamp(abs(dot(normal, normalize(vViewPosition))), 0., 1.), 3.);
+        outgoingLight += diffuseColor.rgb * vec3(.22,.5,.65) * nlRim * .55;
+        // wrap-light approximation of light scattering in soft tissue (artistic, not physical)
+        outgoingLight += diffuseColor.rgb * vec3(.20,.05,.03) * uSoft * (.35 + nlRim);
         #include <opaque_fragment>`);
   };
+  m.customProgramCacheKey = () => 'nl-anatomy';
   return m;
 }
 
@@ -106,13 +111,30 @@ export function capMaterial() {
     fragmentShader: `precision highp float; precision highp sampler3D;
       uniform sampler3D uLabels; uniform sampler2D uPalette; uniform mat4 uModelToVoxel; uniform mat4 uBrainInv; uniform vec3 uDims; uniform float uBones;
       in vec3 vModel; out vec4 outColor;
+      // Categorical quadratic B-spline: each of the 27 neighbouring voxels votes for its label with a smooth weight.
+      // Removes the voxel staircase while a one-voxel sheet (thin bone) still wins at its own centre.
+      // Only labels present in the neighbourhood can appear.
       vec4 look(vec3 p, out float brain){
-        vec3 uvw = ((uModelToVoxel*vec4(p,1.)).xyz + .5)/uDims; brain = 0.;
-        if (any(lessThan(uvw, vec3(0.))) || any(greaterThan(uvw, vec3(1.)))) return vec4(0.);
-        int l = int(texture(uLabels, uvw).r*255. + .5);
-        if (l == 0) return vec4(0.);
-        brain = texelFetch(uPalette, ivec2(l,1), 0).r;
-        return texelFetch(uPalette, ivec2(l,0), 0);
+        vec3 v = (uModelToVoxel*vec4(p,1.)).xyz; brain = 0.;
+        if (any(lessThan(v, vec3(-.5))) || any(greaterThan(v, uDims - .5))) return vec4(0.);
+        ivec3 mid = ivec3(floor(v + .5)), top = ivec3(uDims) - 1; vec3 d = v - vec3(mid);
+        vec3 wm = .5*(.5 - d)*(.5 - d), w0 = .75 - d*d, wp = .5*(.5 + d)*(.5 + d);
+        int ids[5]; float w[5]; int n = 0;
+        for (int i = 0; i < 27; i++) {
+          ivec3 o = ivec3(i % 3, (i / 3) % 3, i / 9);
+          int id = int(texelFetch(uLabels, clamp(mid + o - 1, ivec3(0), top), 0).r*255. + .5);
+          float k = (o.x == 0 ? wm.x : o.x == 1 ? w0.x : wp.x) * (o.y == 0 ? wm.y : o.y == 1 ? w0.y : wp.y) * (o.z == 0 ? wm.z : o.z == 1 ? w0.z : wp.z);
+          bool found = false;
+          for (int j = 0; j < n; j++) if (ids[j] == id) { w[j] += k; found = true; }
+          if (!found && n < 5) { ids[n] = id; w[n] = k; n++; }
+        }
+        int best = 0; float bw = 0., second = 0.;
+        for (int j = 0; j < n; j++) { if (w[j] > bw) { second = bw; bw = w[j]; best = ids[j]; } else second = max(second, w[j]); }
+        if (best == 0) return vec4(0.);
+        brain = texelFetch(uPalette, ivec2(best,1), 0).r;
+        vec4 c = texelFetch(uPalette, ivec2(best,0), 0);
+        c.rgb *= mix(.68, 1., smoothstep(.02, .2, bw - second)); // thin dark contour between structures
+        return c;
       }
       void main(){
         float isBrain; vec4 c = look((uBrainInv*vec4(vModel,1.)).xyz, isBrain);

@@ -1,13 +1,13 @@
 {
- "version": "1.0.0",
+ "version": "2.0.0",
  "files": [
   {
    "path": "models/brain_high.glb",
-   "bytes": 945780
+   "bytes": 1062352
   },
   {
    "path": "models/brain_lite.glb",
-   "bytes": 374712
+   "bytes": 481500
   },
   {
    "path": "models/deep_high.glb",
@@ -39,7 +39,7 @@
   },
   {
    "path": "volumes/anatomy_labels.nii.bin",
-   "bytes": 323135
+   "bytes": 327191
   },
   {
    "path": "volumes/mni_t1.nii.bin",
@@ -62,12 +62,24 @@
    "bytes": 7819105
   },
   {
-   "path": "wasm/vision_wasm_internal.js",
-   "bytes": 345233
+   "path": "wasm/vision_wasm_module_internal.js",
+   "bytes": 345266
   },
   {
-   "path": "wasm/vision_wasm_internal.wasm",
-   "bytes": 13793926
+   "path": "wasm/vision_wasm_module_internal.wasm",
+   "bytes": 13793942
+  },
+  {
+   "path": "vision/core.js",
+   "bytes": 2703
+  },
+  {
+   "path": "vision/vision_bundle.js",
+   "bytes": 168229
+  },
+  {
+   "path": "vision/worker.js",
+   "bytes": 678
   },
   {
    "path": "licenses/Apache-2.0.txt",
@@ -99,11 +111,11 @@
   },
   {
    "path": "index.html",
-   "bytes": 1430930
+   "bytes": 1154468
   },
   {
    "path": "sw.js",
-   "bytes": 1269
+   "bytes": 1721
   }
  ]
 }

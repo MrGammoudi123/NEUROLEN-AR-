@@ -11,13 +11,15 @@ Machine-readable form with per-file SHA-256: `public/data/asset-manifest.json`. 
 | Licence | CC BY 4.0. https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html (page dated 2025-02-27) |
 | Attribution | "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International" |
 | Redistribution | Permitted, including adaptations, with attribution |
-| Structures | Cranial and facial bones, mandible, 28 teeth (upper/lower groups), lobes, insula, limbic cortex, cerebellum, midbrain, pons, medulla, corpus callosum, thalamus, hippocampus, amygdala, caudate, putamen, pallidus, hypothalamus, pituitary, ventricles, white matter, skin |
+| Structures | Cranial and facial bones, mandible, 28 teeth (upper/lower groups), lobes, insula, limbic cortex, cerebellum, midbrain, pons, medulla, corpus callosum, thalamus, hippocampus, amygdala, caudate, putamen, pallidus, hypothalamus, pituitary, orbital gyri (V2), optic chiasm (V2), mammillary bodies (V2), ventricles, white matter, skin |
 
 **Licence history note.** OBJ files point to the licence page above. Older mirrors (for example the GitHub STL mirror, based on version 3.0) cite CC BY-SA 2.1 Japan. This project uses version 4.0 from the official archive, whose current licence is CC BY 4.0. If your use is sensitive to ShareAlike, confirm with DBCLS.
 
 **Modifications:** LPS → RAS → model frame (X = patient left, Y = superior, Z = anterior, origin RAS (0, 100, 1540)); elements grouped by FMA concept (element IDs are shown in each info card); hippocampus removed from the limbic-lobe group and temporal duplicates resolved; skin cropped above z = 1405 mm; decimated (high and lite levels); vertex ambient occlusion baked; meshopt compression with 14-bit positions; voxelised to a 1 mm NIfTI label map (later structures override earlier: cortex, cerebellum, white matter, brainstem, deep, ventricles, bone, mandible, teeth).
 
-**Not present in the source set, therefore not shown:** separate orbital gyri and gyrus rectus (the inferior frontal surface is open and shows white matter), third molars, ear ossicles and hyoid (not included), vascular and cranial-nerve detail.
+**V2 correction.** V1 stated that the source had no orbital gyri, leaving the underside of the frontal lobes open. That was wrong: `orbital gyrus` (FMA256194, FJ1793/FJ1794) is in the archive but not under the lobe concepts the pipeline queried. It is now included, with the optic chiasm (FJ1771/FJ1818) and mammillary bodies (FJ1768/FJ1815), by `scripts/preprocessing/add_missing_parts.mjs` (source meshes in `scripts/preprocessing/extra/`, CC BY 4.0). Their voxels only fill previously empty label voxels; their baked occlusion is a simpler approximation than the other structures'.
+
+**Still not shown:** a separately labelled gyrus rectus (no such concept found in the element lists), third molars, ear ossicles, hyoid, vascular and most cranial-nerve detail.
 
 ## 2. MNI ICBM152 2009c nonlinear symmetric (reference MRI viewer only)
 
@@ -34,8 +36,10 @@ Machine-readable form with per-file SHA-256: `public/data/asset-manifest.json`. 
 
 Face Landmarker and Hand Landmarker (`float16/1`) from `storage.googleapis.com/mediapipe-models`, WASM from `@mediapipe/tasks-vision` 1.5.0, canonical face model (registration only) from the MediaPipe repository. Apache-2.0. Unmodified.
 
+Tracking files are committed to the repository (V1 omitted them). SHA-256 values are pinned in `src/tracking/assets.ts`.
+
 ## Evaluated and not used
-- **Z-Anatomy**: derivative atlas with ShareAlike terms; BodyParts3D (its upstream) was sufficient and simpler to license.
+- **Z-Anatomy**: derivative of BodyParts3D with ShareAlike terms. Not integrated in V2 (ShareAlike obligations, and it needs a Blender conversion pipeline that was not available). It remains the most promising route to finer skull detail.
 - **CerebrA**: not needed; redistribution terms were not verified, so nothing from it is included.
 - **BrainWeb**: simulated MRI; a real population template was preferable.
 
@@ -48,6 +52,7 @@ pip install numpy scipy nibabel scikit-image trimesh fast-simplification
 bash scripts/preprocessing/download_sources.sh /tmp/src
 python3 scripts/preprocessing/build_assets.py /tmp/src
 node scripts/optimization/compress_models.mjs
+node scripts/preprocessing/add_missing_parts.mjs
 node scripts/validation/write_manifest.mjs
 node scripts/optimization/offline_manifest.mjs
 ```

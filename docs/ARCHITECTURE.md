@@ -1,22 +1,22 @@
 # Architecture
 
 ```
-camera ──► VisionClient (worker, else main thread; one frame in flight)
-             │ face matrix + 2×21 hand landmarks
-             ▼
-   PoseSmoother / HandTracker ──► HandGesture + Dwell ──┐
-   mouse · touch · keyboard · test fixtures ────────────┼─► Pointer[] ─► Controller (state machine)
-                                                        │                     │ object pose
-                       UI ownership (buttons/sliders) ◄─┘                     ▼
-   store (typed app state) ◄──────────────────────────────────────────────► Engine (three.js / WebGL 2)
-        │                                                                     │
-        └──► React panels                                           overlay canvas (skeleton, labels)
+camera.ts ─► <video> ─► VisionClient ── ImageBitmap ──► public/vision/worker.js ─► core.js (MediaPipe)
+                │  assets.ts: verified bytes (size + SHA-256, fallback)        └─ same core.js on the main thread if no worker
+                ▼ face matrix + shape · 2×21 landmarks (image + metric)
+   PoseSmoother (predict) / FaceShape / HandTracker ─► HandGesture + Dwell ─► Pointer[] ─► Controller
+                                                                                              │ pose
+   store ◄─► React panels, Workstation                Engine (three.js) ◄──────────────────────┘
+                                                        ├─ HandOccluder (depth-only, from metric landmarks)
+                                                        └─ overlay canvas (skeleton, labels)
 ```
+
+One frame is in flight at most and nothing is queued before the model is ready. `public/vision/vision_bundle.js` is a verbatim copy of `@mediapipe/tasks-vision` 1.5.0 `vision_bundle.mjs`: update it together with `public/wasm` and the hashes in `src/tracking/assets.ts`.
 
 | Folder | Responsibility |
 | --- | --- |
 | `src/app` | store, frame loop and input adapters (`runtime.ts`) |
-| `src/camera`, `src/tracking`, `src/workers` | capture, inference, smoothing, hand identity |
+| `src/camera`, `src/tracking`, `public/vision` | capture, inference, smoothing, hand identity |
 | `src/gestures`, `src/interaction` | pure recognition and manipulation logic (no DOM) |
 | `src/registration`, `src/volumes`, `src/slicing` | coordinate spaces, NIfTI, multiplanar resampling |
 | `src/rendering` | scene, materials/shaders, picking |
@@ -50,3 +50,9 @@ Mirroring is purely presentational: geometry is never reflected, so laterality c
 
 ## Technology choices
 MediaPipe Tasks was chosen for face transformation matrices plus two-hand landmarks in one Apache-2.0 runtime. three.js on WebGL 2 is sufficient; WebGPU was not adopted (no measured benefit for this load). A ~150-line NIfTI reader and resampler replaces NiiVue so that the 3D scene, 2D panel and tests share one transform chain.
+
+## V2 rendering additions
+- **Hand occlusion:** instanced capsules written to depth only, drawn first. Depth = focal × real palm segment (MediaPipe world landmarks) ÷ pixel length, median of six segments, plus per-landmark relative depth. In X-ray mode the hand pixels are erased in a final pass.
+- **Cut surfaces:** each fragment takes the label with the largest quadratic B-spline weight over 27 voxels.
+- **Low power** (software GL, unless Quality = high): 0.5 pixel ratio, lite meshes, Lambert materials, ≤ 3.3 renders/s with a live camera.
+- **On demand:** a static camera-free view is not re-rendered.

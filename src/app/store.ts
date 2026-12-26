@@ -9,7 +9,7 @@ export type Quality = 'auto' | 'performance' | 'balanced' | 'high';
 
 export interface Settings {
   quality: Quality; mirror: boolean; skeleton: boolean; confidence: boolean; sensitivity: number; dwellMs: number;
-  leftHanded: boolean; reducedMotion: boolean; textScale: number; highContrast: boolean; volume: number; muted: boolean;
+  leftHanded: boolean; occlusion: boolean; occlusionOffset: number; faceFit: boolean; reducedMotion: boolean; textScale: number; highContrast: boolean; volume: number; muted: boolean;
   diagnostics: boolean; frontCamera: boolean; fitScale: number; fitHeight: number; fitDepth: number;
 }
 
@@ -42,6 +42,10 @@ export interface AppState {
   radial: boolean;
   modal: null | 'help' | 'settings' | 'about';
   message: string;
+  feedback: { kind: 'armed' | 'accepted' | 'rejected'; text: string } | null;
+  cameraNote: string;
+  workstation: boolean;
+  brainRef: boolean;
   loading: { label: string; done: number; total: number } | null;
   loadError: string;
   quiz: { active: boolean; order: number[]; index: number; score: number; attempts: number; answered: 'correct' | 'wrong' | null };
@@ -55,6 +59,7 @@ export const FULL_OPACITY: Record<LayerKey, number> = {
 
 const defaultSettings: Settings = {
   quality: 'auto', mirror: true, skeleton: true, confidence: false, sensitivity: 1, dwellMs: 900, leftHanded: false,
+  occlusion: true, occlusionOffset: 0, faceFit: true,
   reducedMotion: false, textScale: 1, highContrast: false, volume: 0.5, muted: false, diagnostics: false,
   frontCamera: true, fitScale: 1.07, fitHeight: 0.5, fitDepth: 0,
 };
@@ -71,7 +76,7 @@ export const initialState = (): AppState => ({
   mode: 'realistic', tool: 'explore', attach: 'free', grabbing: 0,
   opacity: { ...FULL_OPACITY }, hidden: [], isolated: null, selected: null, explode: 0, brainOut: false,
   slice: { ...defaultSlice }, labels: false, frozen: false, presentation: false, radial: false, modal: null,
-  message: '', loading: null, loadError: '',
+  message: '', feedback: null, cameraNote: '', workstation: false, brainRef: false, loading: null, loadError: '',
   quiz: { active: false, order: [], index: 0, score: 0, attempts: 0, answered: null }, tour: null,
   settings: typeof localStorage === 'undefined' ? defaultSettings : loadSettings(),
 });

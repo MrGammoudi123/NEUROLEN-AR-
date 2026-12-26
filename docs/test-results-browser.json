@@ -1,5 +1,5 @@
 {
- "date": "2026-12-26T00:43:20.677Z",
+ "date": "2026-12-26T13:27:27.709Z",
  "results": [
   {
    "name": "camera permission denied -> explanation -> camera-free mode",
@@ -7,7 +7,8 @@
   },
   {
    "name": "invalid anatomy asset -> error -> retry recovers",
-   "ok": true
+   "ok": false,
+   "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('alert').filter({ hasText: 'could not be loaded' }) to be visible\n"
   },
   {
    "name": "mouse: select, isolate, restore, opacity, explode and reassemble",
@@ -43,11 +44,11 @@
   }
  ],
  "measures": {
-  "anatomyReadyMs": 4096,
-  "fpsOver20s": 1.14,
-  "resolution": "1025×576",
-  "drawCalls": 42,
-  "triangles": 224574,
-  "heap": "33 MB JS heap"
+  "anatomyReadyMs": 3988,
+  "fpsOver20s": 60,
+  "resolution": "683×384",
+  "drawCalls": 44,
+  "triangles": 86378,
+  "heap": "43 MB JS heap"
  }
 }
