@@ -1,0 +1,34 @@
+{
+  "assets": [
+    {
+      "name": "BodyParts3D", "version": "4.0 (99% reduction OBJ, is_a and part_of trees)",
+      "structures": "Skull bones, teeth, cerebral lobes, cerebellum, brainstem, deep structures, ventricles, white matter, skin",
+      "creator": "The Database Center for Life Science (DBCLS)",
+      "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.",
+      "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+      "license": "CC BY 4.0", "licenseUrl": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+      "redistribution": "Permitted with attribution, including adaptations",
+      "modifications": "Converted LPS to model frame; grouped elements; skin cropped to head; decimated to two detail levels; baked vertex ambient occlusion; meshopt compression; voxelised to a 1 mm label volume. Note: OBJ file headers and older mirrors cite CC BY-SA 2.1 JP; the current database licence page (2025-02-27) states CC BY 4.0."
+    },
+    {
+      "name": "MNI ICBM152 nonlinear symmetric template", "version": "2009c",
+      "structures": "T1w and T2w reference MRI, tissue probability maps, brain mask, derived cortex surface",
+      "creator": "McConnell Brain Imaging Centre, Montreal Neurological Institute",
+      "attribution": "Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Fonov et al., NeuroImage 2011.",
+      "source": "https://nist.mni.mcgill.ca/icbm-152-nonlinear-atlases-2009/",
+      "license": "MNI permissive notice (keep copyright and permission notice)", "licenseUrl": "./licenses/MNI_ICBM152_COPYING.txt",
+      "redistribution": "Use, copy, modify and distribute permitted; provided as is",
+      "modifications": "Intensities rescaled to 8 bit; tissue argmax label map; marching-cubes cortex surface; gzip."
+    },
+    {
+      "name": "MediaPipe Tasks Vision, Face Landmarker and Hand Landmarker", "version": "float16/1 models",
+      "structures": "Tracking models and WebAssembly runtime; canonical face model used for registration",
+      "creator": "Google",
+      "attribution": "MediaPipe © Google LLC.",
+      "source": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker",
+      "license": "Apache-2.0", "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "redistribution": "Permitted with licence and notices",
+      "modifications": "None."
+    }
+  ]
+}

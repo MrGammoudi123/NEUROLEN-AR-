@@ -1,0 +1,47 @@
+{
+ "palm": {
+  "hands": [
+   {
+    "pose": "open",
+    "ratio": 1.29,
+    "extended": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  ],
+  "radialOpened": true
+ },
+ "fists": {
+  "hands": [
+   {
+    "pose": "fist",
+    "ratio": 0.48,
+    "extended": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "pose": "fist",
+    "ratio": 0.5,
+    "extended": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   }
+  ],
+  "sceneReset": true
+ },
+ "diagnostics": "render       2 fps\nface infer   459.9 ms\nhand infer   71.4 ms\ninfer rate   2.2 /s\nresult age   533 ms\ndropped      0\npipeline     main thread · CPU\nresolution   768×432\ndraw calls   42\ntriangles    83,990\nlabels vol   172×254×248 @ 1 mm\nmemory       26 MB JS heap",
+ "errors": []
+}

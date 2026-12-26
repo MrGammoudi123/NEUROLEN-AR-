@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-26T00:43:20.677Z",
+ "results": [
+  {
+   "name": "camera permission denied -> explanation -> camera-free mode",
+   "ok": true
+  },
+  {
+   "name": "invalid anatomy asset -> error -> retry recovers",
+   "ok": true
+  },
+  {
+   "name": "mouse: select, isolate, restore, opacity, explode and reassemble",
+   "ok": true
+  },
+  {
+   "name": "slicing: planes change the sampled anatomy and follow rotation",
+   "ok": true
+  },
+  {
+   "name": "MRI reference: modality, window/level, markers and disclaimer",
+   "ok": true
+  },
+  {
+   "name": "tour and quiz: wrong then correct answer, scoring",
+   "ok": true
+  },
+  {
+   "name": "magnifier renders a lens",
+   "ok": true
+  },
+  {
+   "name": "touch at 390x844: rotate, two-finger resize, panels open and close",
+   "ok": true
+  },
+  {
+   "name": "offline: download, verify, disconnect, reload",
+   "ok": true
+  },
+  {
+   "name": "performance sample (studio mode, software GL)",
+   "ok": true
+  }
+ ],
+ "measures": {
+  "anatomyReadyMs": 4096,
+  "fpsOver20s": 1.14,
+  "resolution": "1025×576",
+  "drawCalls": 42,
+  "triangles": 224574,
+  "heap": "33 MB JS heap"
+ }
+}

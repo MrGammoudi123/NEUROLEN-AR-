@@ -1,0 +1,47 @@
+// REAL MediaPipe on SYNTHETIC camera input: open palm, two fists, dwell clicking, plus diagnostics and MRI tissue overlay.
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+const server = spawn('npx', ['vite', 'preview', '--port', '4185', '--strictPort'], { stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 3000));
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1024, height: 576 } });
+const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+const img = (n) => 'data:image/jpeg;base64,' + readFileSync(`tests/fixtures/synthetic_${n}.jpg`).toString('base64');
+await page.addInitScript(() => {
+  window.__cam = { src: 'face', images: {} };
+  navigator.mediaDevices.getUserMedia = async () => {
+    const c = document.createElement('canvas'); c.width = 960; c.height = 540; const g = c.getContext('2d');
+    setInterval(() => { const im = window.__cam.images[window.__cam.src]; g.fillStyle = '#bbb'; g.fillRect(0, 0, 960, 540); if (im?.complete) g.drawImage(im, 0, 0, 960, 540); }, 66);
+    return c.captureStream(15);
+  };
+});
+await page.goto('http://localhost:4185/');
+await page.evaluate((list) => list.forEach(([k, v]) => { const i = new Image(); i.src = v; window.__cam.images[k] = i; }), ['face', 'palm', 'fists'].map((n) => [n, img(n)]));
+await page.getByRole('button', { name: 'Start AR Lab' }).click();
+await page.waitForFunction(() => window.__neurolens.getState().faceTracked, null, { timeout: 150000 });
+await page.evaluate(() => window.__neurolens.setState({ calibrating: false }));
+const hands = () => page.evaluate(() => [...window.__neurolens.rt.hands.values()].map((h) => ({ pose: h.gesture.pose, ratio: +h.feat.pinchRatio.toFixed(2), extended: h.feat.extended })));
+const out = {};
+const cam = (src) => page.evaluate((src) => { window.__cam.src = src; }, src);
+await cam('palm'); await page.waitForTimeout(9000);
+out.palm = { hands: await hands(), radialOpened: await page.evaluate(() => window.__neurolens.getState().radial) };
+await page.screenshot({ path: 'docs/screenshots/24-open-palm-menu.jpg' });
+await cam('face'); await page.waitForTimeout(3000);
+await page.evaluate(() => window.__neurolens.setState({ radial: false, explode: 0.6, tool: 'explode', labels: true }));
+await cam('fists'); await page.waitForTimeout(10000);
+out.fists = { hands: await hands(), sceneReset: await page.evaluate(() => { const s = window.__neurolens.getState(); return s.explode === 0 && s.tool === 'explore' && !s.labels; }) };
+await cam('face');
+await page.evaluate(() => { const { setState, getState } = window.__neurolens; setState({ settings: { ...getState().settings, diagnostics: true } }); });
+await page.waitForTimeout(4000);
+out.diagnostics = await page.getByTestId('diagnostics').innerText();
+await page.getByRole('button', { name: 'Camera off' }).click();
+await page.getByRole('button', { name: 'MRI ref' }).click();
+await page.getByRole('button', { name: 'Tissue map' }).waitFor();
+await page.waitForTimeout(8000);
+await page.getByRole('button', { name: 'Tissue map' }).click(); await page.waitForTimeout(3000);
+await page.screenshot({ path: 'docs/screenshots/25-mri-tissue.jpg' });
+out.errors = errors;
+console.log(JSON.stringify(out, null, 1));
+writeFileSync('docs/camera-gesture-results.json', JSON.stringify(out, null, 1));
+await browser.close(); server.kill();

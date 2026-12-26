@@ -1,0 +1,109 @@
+{
+ "version": "1.0.0",
+ "files": [
+  {
+   "path": "models/brain_high.glb",
+   "bytes": 945780
+  },
+  {
+   "path": "models/brain_lite.glb",
+   "bytes": 374712
+  },
+  {
+   "path": "models/deep_high.glb",
+   "bytes": 897744
+  },
+  {
+   "path": "models/deep_lite.glb",
+   "bytes": 377932
+  },
+  {
+   "path": "models/mni_cortex.glb",
+   "bytes": 583324
+  },
+  {
+   "path": "models/skin_high.glb",
+   "bytes": 39512
+  },
+  {
+   "path": "models/skin_lite.glb",
+   "bytes": 16400
+  },
+  {
+   "path": "models/skull_high.glb",
+   "bytes": 868068
+  },
+  {
+   "path": "models/skull_lite.glb",
+   "bytes": 373492
+  },
+  {
+   "path": "volumes/anatomy_labels.nii.bin",
+   "bytes": 323135
+  },
+  {
+   "path": "volumes/mni_t1.nii.bin",
+   "bytes": 5195906
+  },
+  {
+   "path": "volumes/mni_t2.nii.bin",
+   "bytes": 4521248
+  },
+  {
+   "path": "volumes/mni_tissue.nii.bin",
+   "bytes": 203010
+  },
+  {
+   "path": "tracking/face_landmarker.task",
+   "bytes": 3758596
+  },
+  {
+   "path": "tracking/hand_landmarker.task",
+   "bytes": 7819105
+  },
+  {
+   "path": "wasm/vision_wasm_internal.js",
+   "bytes": 345233
+  },
+  {
+   "path": "wasm/vision_wasm_internal.wasm",
+   "bytes": 13793926
+  },
+  {
+   "path": "licenses/Apache-2.0.txt",
+   "bytes": 11358
+  },
+  {
+   "path": "licenses/BodyParts3D_CC-BY-4.0.txt",
+   "bytes": 298
+  },
+  {
+   "path": "licenses/MNI_ICBM152_COPYING.txt",
+   "bytes": 676
+  },
+  {
+   "path": "licenses/mediapipe_tasks-vision_LICENSE.txt",
+   "bytes": 12331
+  },
+  {
+   "path": "licenses/react_LICENSE.txt",
+   "bytes": 1088
+  },
+  {
+   "path": "licenses/three-mesh-bvh_LICENSE.txt",
+   "bytes": 1072
+  },
+  {
+   "path": "licenses/three_LICENSE.txt",
+   "bytes": 1081
+  },
+  {
+   "path": "index.html",
+   "bytes": 1430930
+  },
+  {
+   "path": "sw.js",
+   "bytes": 1269
+  }
+ ]
+}

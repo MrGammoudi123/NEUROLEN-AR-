@@ -1,0 +1,159 @@
+{
+ "downloadDate": "2026-12-26 (sandbox clock)",
+ "sourceArchives": [
+  {
+   "file": "isa_BP3D_4.0_obj_99.zip",
+   "sha256": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793"
+  },
+  {
+   "file": "partof_BP3D_4.0_obj_99.zip",
+   "sha256": "1fba9424c85fafa28ccebf939fd4a6b36cce216f51ae5936f790b0419cccee11"
+  },
+  {
+   "file": "mni_icbm152_nlin_sym_09c_nifti.zip",
+   "sha256": "ed981b4611ddd797a22f539035979723ecb1badebd06dcd85df149b5ef00890d"
+  }
+ ],
+ "assets": [
+  {
+   "name": "BodyParts3D",
+   "version": "4.0 (99% reduction OBJ, is_a and part_of trees)",
+   "structures": "Skull bones, teeth, cerebral lobes, cerebellum, brainstem, deep structures, ventricles, white matter, skin",
+   "creator": "The Database Center for Life Science (DBCLS)",
+   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.",
+   "source": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+   "redistribution": "Permitted with attribution, including adaptations",
+   "modifications": "Converted LPS to model frame; grouped elements; skin cropped to head; decimated to two detail levels; baked vertex ambient occlusion; meshopt compression; voxelised to a 1 mm label volume. Note: OBJ file headers and older mirrors cite CC BY-SA 2.1 JP; the current database licence page (2025-02-27) states CC BY 4.0."
+  },
+  {
+   "name": "MNI ICBM152 nonlinear symmetric template",
+   "version": "2009c",
+   "structures": "T1w and T2w reference MRI, tissue probability maps, brain mask, derived cortex surface",
+   "creator": "McConnell Brain Imaging Centre, Montreal Neurological Institute",
+   "attribution": "Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Fonov et al., NeuroImage 2011.",
+   "source": "https://nist.mni.mcgill.ca/icbm-152-nonlinear-atlases-2009/",
+   "license": "MNI permissive notice (keep copyright and permission notice)",
+   "licenseUrl": "./licenses/MNI_ICBM152_COPYING.txt",
+   "redistribution": "Use, copy, modify and distribute permitted; provided as is",
+   "modifications": "Intensities rescaled to 8 bit; tissue argmax label map; marching-cubes cortex surface; gzip."
+  },
+  {
+   "name": "MediaPipe Tasks Vision, Face Landmarker and Hand Landmarker",
+   "version": "float16/1 models",
+   "structures": "Tracking models and WebAssembly runtime; canonical face model used for registration",
+   "creator": "Google",
+   "attribution": "MediaPipe © Google LLC.",
+   "source": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "redistribution": "Permitted with licence and notices",
+   "modifications": "None."
+  }
+ ],
+ "files": [
+  {
+   "path": "models/brain_high.glb",
+   "asset": "BodyParts3D",
+   "bytes": 945780,
+   "sha256": "410fbc436fb7d3c499759cf9c5afab5ee45395382524c519818a3f274b998019"
+  },
+  {
+   "path": "models/brain_lite.glb",
+   "asset": "BodyParts3D",
+   "bytes": 374712,
+   "sha256": "cc7b5f1a0c823af757e2478b784c723d28f0d6ef41654bef322e3e113ae23a14"
+  },
+  {
+   "path": "models/deep_high.glb",
+   "asset": "BodyParts3D",
+   "bytes": 897744,
+   "sha256": "d0c86963b7c328361d21cf6e0f9d0dad7bb6b0abbfe20b87169f5a5060ced1fc"
+  },
+  {
+   "path": "models/deep_lite.glb",
+   "asset": "BodyParts3D",
+   "bytes": 377932,
+   "sha256": "3accc80bc08213895eaa8db172e5a347bc3d5602347c03e5d4e0beab428becc7"
+  },
+  {
+   "path": "models/mni_cortex.glb",
+   "asset": "MNI ICBM152",
+   "bytes": 583324,
+   "sha256": "a4ead6fd379fe3091d666d0792d2e02107d5ff0005cdb7735be976b925d49103"
+  },
+  {
+   "path": "models/skin_high.glb",
+   "asset": "BodyParts3D",
+   "bytes": 39512,
+   "sha256": "9769f6d479ffcbccd66e37dd8856763e61fde8cd9bcba32490dcc0dab2d4fe68"
+  },
+  {
+   "path": "models/skin_lite.glb",
+   "asset": "BodyParts3D",
+   "bytes": 16400,
+   "sha256": "b47ef10de77d3c4ceb58ed1c806b4307dde7182bf4badc4aaea8ca1dd04c5a26"
+  },
+  {
+   "path": "models/skull_high.glb",
+   "asset": "BodyParts3D",
+   "bytes": 868068,
+   "sha256": "6b3a73ef2fc3ced65f2baded9165b15516a8ac55054b7b9b9c10ba116454ece0"
+  },
+  {
+   "path": "models/skull_lite.glb",
+   "asset": "BodyParts3D",
+   "bytes": 373492,
+   "sha256": "09413458862589e08eef0fe892ec8b572f5a8bea2b42dcead52f8b1356743b6f"
+  },
+  {
+   "path": "volumes/anatomy_labels.nii.bin",
+   "asset": "BodyParts3D",
+   "bytes": 323135,
+   "sha256": "c551b4b0320d6708afea38b80e0a0369d2ae3a9fcda79a49a0c98d0776ba3e34"
+  },
+  {
+   "path": "volumes/mni_t1.nii.bin",
+   "asset": "MNI ICBM152",
+   "bytes": 5195906,
+   "sha256": "d284e0aaca561f23bf49bed92641aa78196ca589ef77d5b2ff9ba5bc64e968a1"
+  },
+  {
+   "path": "volumes/mni_t2.nii.bin",
+   "asset": "MNI ICBM152",
+   "bytes": 4521248,
+   "sha256": "3afe09b7e591836999718c8a59aca473eab469b8cb1f92665eeeb4a92e416e36"
+  },
+  {
+   "path": "volumes/mni_tissue.nii.bin",
+   "asset": "MNI ICBM152",
+   "bytes": 203010,
+   "sha256": "d5d9148e028aa30dfc85502a5aea99e35a1ae3f97bb6a6bc0a9352d56a6066d4"
+  },
+  {
+   "path": "tracking/face_landmarker.task",
+   "asset": "MediaPipe",
+   "bytes": 3758596,
+   "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+  },
+  {
+   "path": "tracking/hand_landmarker.task",
+   "asset": "MediaPipe",
+   "bytes": 7819105,
+   "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+  },
+  {
+   "path": "wasm/vision_wasm_internal.js",
+   "asset": "MediaPipe",
+   "bytes": 345233,
+   "sha256": "67b4ad679449712b3711f2979a580f893980e05e6ccec74c89149094387ed8b4"
+  },
+  {
+   "path": "wasm/vision_wasm_internal.wasm",
+   "asset": "MediaPipe",
+   "bytes": 13793926,
+   "sha256": "19a52123f13011bc106556d5c40f5deda922e01220ebb9acca9b2c7292bd0122"
+  }
+ ]
+}
